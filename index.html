@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>South African Collective · Art in Black</title>
+<meta name="description" content="Contemporary art from Johannesburg at ABFF Los Angeles. Buy, hold or commission work from the South African Collective.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand">South African Collective <span>·</span> Art in Black</div>
+  <button id="toDisplay" class="ghost">Display screen</button>
+</div></header>
+
+<main id="collect">
+  <section class="band"><div class="wrap hero">
+    <img src="img/alp_p3_1.jpg" alt="In tune is on, by Alpheus Ngoepe">
+    <div>
+      <p class="muted">ABFF Los Angeles · May 20–23, 2027</p>
+      <h1>Contemporary art from Johannesburg, on view and for sale</h1>
+      <p>Buy a work right here, hold it while you decide, or meet us at the show. Every piece can be collected in person or delivered anywhere in Los Angeles.</p>
+      <div class="facts"><div><b id="fWorks">–</b>works available</div><div><b>3</b>artists</div><div><b>22</b>works sold in 2026</div></div>
+      <div class="cta"><button id="browse">See the works</button><button class="ghost" id="goCommission">Commission an artist</button></div>
+    </div>
+  </div></section>
+
+  <section class="band" style="padding-top:0"><div class="wrap how">
+    <div><b>Scan or tap</b>Every wall label has a QR code that opens the work here.</div>
+    <div><b>Buy in a minute</b>Pay securely by card or Apple Pay through Square.</div>
+    <div><b>Collect or deliver</b>Take it home from the show, or we deliver across LA.</div>
+    <div><b>Talk to a curator</b>Prefer a conversation? Ask a question or meet us in person.</div>
+  </div></section>
+
+  <section class="band" id="works"><div class="wrap">
+    <h2>The works</h2>
+    <div class="filters" id="filters" role="group" aria-label="Filter by artist"></div>
+    <div class="grid" id="grid"><p class="muted">Loading the works…</p></div>
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <h2>The artists</h2>
+    <div id="artists"></div>
+  </div></section>
+
+  <section class="band commission" id="commission"><div class="wrap cols">
+    <div>
+      <h2>Commission a piece</h2>
+      <p>Every artist in the collective takes commissions. Tell us the size, the feeling and the budget. We pass it to the artist and come back with a sketch, a price and a timeline.</p>
+    </div>
+    <form id="cForm">
+      <label for="cArtist">Artist</label><select id="cArtist"></select>
+      <div class="two"><div><label for="cSize">Size</label><select id="cSize"><option>Small (under 80 cm)</option><option>Medium (80–150 cm)</option><option>Large (over 150 cm)</option></select></div>
+      <div><label for="cBudget">Budget (USD)</label><select id="cBudget"><option>$1,000–$2,000</option><option>$2,000–$4,000</option><option>$4,000+</option></select></div></div>
+      <label for="cName">Your name</label><input id="cName" required autocomplete="name">
+      <label for="cEmail">Email</label><input id="cEmail" type="email" required autocomplete="email">
+      <label for="cNote">What would you like?</label><textarea id="cNote" rows="3"></textarea>
+      <p><button type="submit">Send commission request</button></p>
+      <p id="cDone" class="done" hidden>Request sent. Allana will reply within a day.</p>
+      <p id="cErr" class="err" hidden></p>
+    </form>
+  </div></section>
+
+  <footer class="band small muted"><div class="wrap">Curated by Allana Foster-Finley, Cur8Africa, with the Art in Black Foundation.</div></footer>
+</main>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Artwork"><div class="panel" id="panel"></div></div>
+
+<div class="display" id="display" aria-label="Display screen">
+  <img id="dImg" alt="">
+  <div>
+    <p id="dArtist" style="color:#a9a59d"></p>
+    <h2 id="dTitle"></h2>
+    <p id="dMeta" style="color:#a9a59d"></p>
+    <div class="price" id="dPrice"></div>
+    <div class="qr" id="dQr"></div>
+    <p style="color:#a9a59d">Scan to buy, hold or ask about this work</p>
+  </div>
+  <div class="bar" id="dBar"></div>
+  <button class="exit" id="dExit">Exit display</button>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+const API='https://bgrryypdbrxpywifcjya.supabase.co/functions/v1/aib-api';
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const usd=n=>n==null?'Price on request':'$'+Math.round(n).toLocaleString('en-US');
+const DELIVERY=95;
+const ARTISTS=[
+ {id:'alp',name:'Alpheus Ngoepe',line:'Born 1995, Lephalale · August House Studios, Johannesburg',bio:'Abstract paintings built from layered marks and strokes that read like journal entries without words. He starts from photographs of street life and turns them into colour and text. Shown by Camps Bay Gallery; ambassador for the Smile Foundation. Canvases can come off the stretcher and be rolled to travel.',img:'img/alp_p2_3.jpg'},
+ {id:'mnc',name:'Mncedi Madolo',line:'Born 1988 · Johannesburg · collage and mixed media',bio:'Layered collage about African spirituality, city life and decolonial thought, treating darkness as memory and resistance. The collective\'s top seller in 2026: six works sold in three days.',img:'img/mnc_p1_0.jpg'},
+ {id:'tha',name:'Thamsanqa Mfuphi',line:'Born 1998, Estcourt · August House, Johannesburg',bio:'Works made from what remains: recycled blankets, prison clothing and objects once carried by others. His series takes its name from the Zulu saying Inkunzi Isematholeni, the leaders of tomorrow come from the youth of today. New works are made by commission.',video:'film.mp4',poster:'img/film_poster.jpg'}
+];
+const artistOf=id=>ARTISTS.find(a=>a.id===id)||{name:id};
+let W=[];
+const base=location.href.split('#')[0];
+const linkFor=id=>base+'#w-'+id;
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),4200)};
+async function api(body){const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({error:'Connection problem. Please try again.'}));if(!r.ok||j.error)throw new Error(j.error||'Something went wrong.');return j}
+async function load(){try{W=(await api({action:'works'})).works}catch(e){$('#grid').innerHTML='<p class="err">Could not load the works. Check your connection and refresh.</p>'}}
+const statusText=s=>s==='sold'?'<span class="sold">Sold</span>':s==='held'?'<span class="held">On hold</span>':s==='available_soon'?'<span class="held">Reserved</span>':'';
+
+let filter='all';
+function renderC(){
+  $('#fWorks').textContent=W.filter(w=>w.status==='available').length;
+  $('#filters').innerHTML=[['all','All artists'],...ARTISTS.filter(a=>W.some(w=>w.artist===a.id)).map(a=>[a.id,a.name])].map(([k,n])=>`<button data-f="${k}" aria-pressed="${filter===k}">${esc(n)}</button>`).join('');
+  if(W.length)$('#grid').innerHTML=W.filter(w=>filter==='all'||w.artist===filter).map(w=>`<button class="work" data-w="${esc(w.id)}" aria-label="${esc(w.title)} by ${esc(w.artist_name)}"><div class="pic"><img loading="lazy" src="${esc(w.img)}" alt=""></div><div class="meta"><div><div class="t">${esc(w.title)}</div><div class="muted small">${esc(w.artist_name)}</div></div><div class="small">${statusText(w.status)||esc(usd(w.price))}</div></div></button>`).join('');
+  $('#artists').innerHTML=ARTISTS.map(a=>`<div class="artist">${a.video?`<video src="${a.video}" poster="${a.poster}" controls preload="none" playsinline></video>`:`<img src="${a.img}" alt="${esc(a.name)}">`}<div><h3 style="font-size:28px">${esc(a.name)}</h3><p class="muted">${esc(a.line)}</p><p>${esc(a.bio)}</p>${W.some(w=>w.artist===a.id)?`<button class="ghost" data-fa="${a.id}">See ${esc(a.name.split(' ')[0])}'s works</button>`:`<button class="ghost" data-ca="${a.id}">Commission ${esc(a.name.split(' ')[0])}</button>`} <button class="link" data-ap="${a.id}">Full portfolio</button></div></div>`).join('');
+  if(!$('#cArtist').options.length)$('#cArtist').innerHTML=ARTISTS.map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join('');
+}
+function openSheet(html){$('#panel').innerHTML=html;$('#sheet').classList.add('open');document.body.style.overflow='hidden';$('#close')?.focus()}
+function closeSheet(){$('#sheet').classList.remove('open');document.body.style.overflow='';if(/^#(w|a|paid)-/.test(location.hash))history.replaceState(null,'',base+'#');renderC()}
+function openWork(id){
+  const w=W.find(x=>x.id===id);if(!w)return;
+  const can=w.status==='available';
+  openSheet(`<button class="ghost x" id="close">Close</button>
+  <div class="detail"><div class="pic"><img src="${esc(w.img)}" alt="${esc(w.title)}"></div><div>
+   <p class="muted">${esc(w.artist_name)}</p><h2>${esc(w.title)}</h2>
+   <p class="muted">${[w.year,w.medium,w.size].filter(Boolean).map(esc).join(' · ')}</p>
+   <div class="price">${w.status==='sold'?'<span class="sold">Sold</span>':esc(usd(w.price))}</div>
+   ${w.status==='held'?'<p class="held">On hold for another collector. Ask to be next in line.</p>':''}
+   ${w.status==='available_soon'?'<p class="held">Someone is checking out right now. If they don\'t finish, it comes back within 30 minutes.</p>':''}
+   ${can&&w.price?`<div class="cta"><button id="buy">Buy now</button><button class="ghost" id="hold">Hold for 48 hours</button></div>`:''}
+   ${can&&!w.price?`<div class="cta"><button id="ask2">Ask for the price</button></div>`:''}
+   <p style="margin-top:18px"><button class="link" id="ask">Ask a question</button> or <button class="link" id="comm">commission something like this</button></p>
+   <p class="small muted">Prefer to talk? Find Allana at the show; she can sell it to you in person.</p>
+  </div></div><div id="flow"></div>`);
+  if(location.hash!=='#w-'+id)history.replaceState(null,'','#w-'+id);
+  $('#close').onclick=closeSheet;
+  $('#buy')&&($('#buy').onclick=()=>checkout(w,'sale'));
+  $('#hold')&&($('#hold').onclick=()=>checkout(w,'hold'));
+  const askF=()=>askForm(w);$('#ask').onclick=askF;$('#ask2')&&($('#ask2').onclick=askF);
+  $('#comm').onclick=()=>{closeSheet();$('#cArtist').value=w.artist;$('#commission').scrollIntoView({behavior:'smooth'})};
+}
+function openArtist(id){
+  const a=ARTISTS.find(x=>x.id===id);if(!a)return;
+  const ws=W.filter(w=>w.artist===id);
+  openSheet(`<button class="ghost x" id="close">Close</button>
+  <div class="detail"><div>${a.video?`<video src="${a.video}" poster="${a.poster}" controls playsinline style="width:100%;background:#000"></video>`:`<div class="pic"><img src="${a.img}" alt="${esc(a.name)}"></div>`}</div><div>
+   <p class="muted">Contemporary artist · South African Collective</p><h2>${esc(a.name)}</h2><p class="muted">${esc(a.line)}</p><p>${esc(a.bio)}</p>
+   <div class="cta"><button id="aComm">Commission ${esc(a.name.split(' ')[0])}</button><button class="ghost" id="aShare">Share this page</button></div>
+  </div></div>
+  ${ws.length?`<h3 style="margin:36px 0 18px">Works</h3><div class="grid">${ws.map(w=>`<button class="work" data-w="${esc(w.id)}"><div class="pic"><img loading="lazy" src="${esc(w.img)}" alt=""></div><div class="meta"><div class="t">${esc(w.title)}</div><div class="small">${statusText(w.status)||esc(usd(w.price))}</div></div></button>`).join('')}</div>`:''}`);
+  if(location.hash!=='#a-'+id)history.replaceState(null,'','#a-'+id);
+  $('#close').onclick=closeSheet;
+  $('#aComm').onclick=()=>{closeSheet();$('#cArtist').value=id;$('#commission').scrollIntoView({behavior:'smooth'})};
+  $('#aShare').onclick=async()=>{const url=base+'#a-'+id;try{if(navigator.share)await navigator.share({title:a.name,url});else{await navigator.clipboard.writeText(url);toast('Link copied.')}}catch(e){}};
+}
+function checkout(w,kind){
+  const dep=Math.round(w.price*0.2);
+  $('#flow').innerHTML=`<form id="co" style="border-top:1px solid var(--ink);margin-top:28px;padding-top:18px;max-width:640px">
+   <h3>${kind==='sale'?'Buy '+esc(w.title):'Hold '+esc(w.title)+' for 48 hours'}</h3>
+   ${kind==='hold'?`<p class="muted">A 20% deposit (${usd(dep)}) holds it for 48 hours. It comes off the price if you buy, and is refunded if you don't.</p>`:''}
+   ${kind==='sale'?`<div class="opts" role="radiogroup" aria-label="How you get it">
+     <label class="radio"><input type="radio" name="how" value="pickup" checked><span><b>Collect at the show</b>Take it home today, or pick it up before May 23. Free.</span></label>
+     <label class="radio"><input type="radio" name="how" value="deliver"><span><b>Deliver in Los Angeles</b>Insured local delivery within 3 days after the show. ${usd(DELIVERY)}.</span></label>
+     <label class="radio"><input type="radio" name="how" value="ship"><span><b>Ship anywhere else</b>You pay for the work now; we email an insured shipping quote before it ships.</span></label>
+   </div>`:''}
+   <div class="two"><div><label for="bName">Full name</label><input id="bName" required autocomplete="name"></div><div><label for="bPhone">Mobile</label><input id="bPhone" type="tel" required autocomplete="tel"></div></div>
+   <label for="bEmail">Email for your receipt</label><input id="bEmail" type="email" required autocomplete="email">
+   <div id="addrBox" hidden><label for="bAddr">Delivery address</label><input id="bAddr" autocomplete="street-address"></div>
+   <p class="price" id="tot"></p>
+   <button type="submit" id="payBtn">Continue to secure payment</button>
+   <p class="small muted">Payment is handled by Square. We never see your card.</p>
+   <p class="err" id="coErr" hidden></p>
+  </form>`;
+  const f=$('#co');
+  const how=()=>kind==='sale'?f.how.value:'pickup';
+  const upd=()=>{$('#addrBox').hidden=how()==='pickup';$('#bAddr').required=how()!=='pickup';$('#tot').textContent=kind==='hold'?'Deposit '+usd(dep):'Total '+usd(w.price+(how()==='deliver'?DELIVERY:0))+(how()==='ship'?' + shipping quote':'')};
+  f.addEventListener('change',upd);upd();
+  f.scrollIntoView({behavior:'smooth'});$('#bName').focus({preventScroll:true});
+  f.onsubmit=async e=>{e.preventDefault();$('#payBtn').disabled=true;$('#coErr').hidden=true;
+    try{
+      const o=await api({action:'order',kind,work:w.id,how:how(),buyer:$('#bName').value.trim(),email:$('#bEmail').value.trim(),phone:$('#bPhone').value.trim(),addr:$('#bAddr').value.trim(),ret:base});
+      if(o.url){location.href=o.url;return}
+      $('.detail .cta')?.remove();
+      $('#flow').innerHTML=`<div class="done" style="margin-top:28px"><h3>It's reserved for you.</h3><p>Order #${o.no}. Allana has been alerted and will text you a secure payment link within the next few minutes. The work is held for you for 30 minutes.</p></div>`;
+    }catch(err){$('#coErr').textContent=err.message;$('#coErr').hidden=false;$('#payBtn').disabled=false;await load();}
+  };
+}
+function askForm(w){
+  $('#flow').innerHTML=`<form id="af" style="border-top:1px solid var(--ink);margin-top:28px;padding-top:18px;max-width:640px"><h3>Ask about ${esc(w.title)}</h3>
+  <div class="two"><div><label for="aName">Name</label><input id="aName" required autocomplete="name"></div><div><label for="aEmail">Email</label><input id="aEmail" type="email" required autocomplete="email"></div></div>
+  <label for="aText">Your question</label><textarea id="aText" rows="3" required>${w.price?'':'What is the price, and can it be delivered?'}</textarea>
+  <p><button type="submit">Send</button></p><p class="err" id="aErr" hidden></p></form>`;
+  const f=$('#af');f.scrollIntoView({behavior:'smooth'});
+  f.onsubmit=async e=>{e.preventDefault();try{await api({action:'ask',kind:'question',name:$('#aName').value.trim(),email:$('#aEmail').value.trim(),about:w.title+' ('+w.artist_name+')',body:$('#aText').value.trim()});f.outerHTML='<p class="done" style="margin-top:20px">Sent. Allana will reply by email, usually within the hour during the show.</p>'}catch(err){$('#aErr').textContent=err.message;$('#aErr').hidden=false}};
+}
+function makeQR(el,text,size){el.innerHTML='';try{new QRCode(el,{text,width:size,height:size,correctLevel:QRCode.CorrectLevel.M})}catch(e){el.textContent=''}}
+
+let dI=0,dTimer,dLoad;
+function openDisplay(){
+  $('#display').classList.add('open');document.body.style.overflow='hidden';
+  const show=()=>{const L=W.filter(w=>w.status!=='sold');if(!L.length)return;const w=L[dI%L.length];$('#dImg').src=w.img;$('#dImg').alt=w.title;$('#dArtist').textContent=w.artist_name;$('#dTitle').textContent=w.title;$('#dMeta').textContent=[w.year,w.medium,w.size].filter(Boolean).join(' · ');$('#dPrice').textContent=usd(w.price);makeQR($('#dQr'),linkFor(w.id),190);
+    const bar=$('#dBar');bar.style.transition='none';bar.style.width='0';requestAnimationFrame(()=>requestAnimationFrame(()=>{bar.style.transition='width 9s linear';bar.style.width='100%'}));dI++};
+  show();clearInterval(dTimer);dTimer=setInterval(show,9000);clearInterval(dLoad);dLoad=setInterval(load,60000);
+  if(location.hash!=='#display')history.replaceState(null,'','#display');
+}
+function closeDisplay(){clearInterval(dTimer);clearInterval(dLoad);$('#display').classList.remove('open');document.body.style.overflow='';history.replaceState(null,'',base+'#');renderC()}
+
+function route(){
+  const h=location.hash.slice(1);
+  if(h==='display')return openDisplay();
+  if(h.startsWith('w-'))return openWork(h.slice(2));
+  if(h.startsWith('a-'))return openArtist(h.slice(2));
+  if(h.startsWith('paid-'))return openSheet(`<button class="ghost x" id="close">Close</button><div class="done" style="clear:both;margin-top:40px"><h2>Thank you. It's yours.</h2><p>Order #${esc(h.slice(5))} is paid. Square has emailed your receipt, and Allana has been alerted. She'll be in touch about collection or delivery.</p></div>`),$('#close').onclick=closeSheet;
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.w)return openWork(t.dataset.w);
+  if(t.dataset.ap)return openArtist(t.dataset.ap);
+  if(t.dataset.f){filter=t.dataset.f;return renderC()}
+  if(t.dataset.fa){filter=t.dataset.fa;renderC();return $('#works').scrollIntoView({behavior:'smooth'})}
+  if(t.dataset.ca){$('#cArtist').value=t.dataset.ca;return $('#commission').scrollIntoView({behavior:'smooth'})}
+});
+$('#toDisplay').onclick=openDisplay;$('#dExit').onclick=closeDisplay;
+$('#browse').onclick=()=>$('#works').scrollIntoView({behavior:'smooth'});
+$('#goCommission').onclick=()=>$('#commission').scrollIntoView({behavior:'smooth'});
+$('#sheet').onclick=e=>{if(e.target.id==='sheet')closeSheet()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#display').classList.contains('open'))closeDisplay();else if($('#sheet').classList.contains('open'))closeSheet()}});
+$('#cForm').onsubmit=async e=>{e.preventDefault();const a=artistOf($('#cArtist').value);$('#cErr').hidden=true;
+  try{await api({action:'ask',kind:'commission',name:$('#cName').value.trim(),email:$('#cEmail').value.trim(),about:a.name,body:`${$('#cSize').value}, ${$('#cBudget').value}. ${$('#cNote').value.trim()}`});$('#cDone').hidden=false;e.target.reset()}
+  catch(err){$('#cErr').textContent=err.message;$('#cErr').hidden=false}};
+window.addEventListener('hashchange',route);
+renderC();
+load().then(()=>{renderC();route()});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manager · South African Collective</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="login" class="login" hidden>
+  <h1>Manager dashboard</h1>
+  <p class="muted">South African Collective · Art in Black</p>
+  <form id="lf"><label for="pass">Passphrase</label><input id="pass" type="password" autocomplete="current-password" required>
+  <p><button type="submit">Open dashboard</button></p><p class="err" id="lErr" hidden></p></form>
+</div>
+
+<div id="app" hidden>
+<header class="top"><div class="wrap">
+  <div class="brand">South African Collective <span>·</span> Manager</div>
+  <a href="./" target="_blank" class="small">Open collector site</a>
+  <button class="ghost" id="logout">Sign out</button>
+</div></header>
+<section class="band"><div class="wrap">
+  <h1 id="mHead">Today</h1>
+  <div class="mtabs noprint" role="group" aria-label="Dashboard sections">
+    <button data-t="today" aria-pressed="true">Today</button>
+    <button data-t="orders" aria-pressed="false">Orders and delivery</button>
+    <button data-t="art" aria-pressed="false">Artworks</button>
+    <button data-t="labels" aria-pressed="false">QR labels</button>
+    <button data-t="inbox" aria-pressed="false">Messages</button>
+    <button data-t="pay" aria-pressed="false">Artist payouts</button>
+    <button data-t="sell" aria-pressed="false">Sell in person</button>
+    <button data-t="settings" aria-pressed="false">Settings</button>
+  </div>
+  <div id="mBody"></div>
+</div></section>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+const API='https://bgrryypdbrxpywifcjya.supabase.co/functions/v1/aib-api';
+const HOOK=API+'?hook=square';
+const SITE=new URL('./',location.href).href;
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const usd=n=>n==null?'Price on request':'$'+Math.round(n).toLocaleString('en-US');
+const when=t=>new Date(t).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),3800)};
+let PASS='';try{PASS=localStorage.getItem('aib-pass')||''}catch(e){}
+let D=null,tab='today',lastEvent=0;
+async function call(op,p){
+  const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action:'admin',pass:PASS,op,p})});
+  const j=await r.json().catch(()=>({error:'Connection problem'}));
+  if(r.status===401){PASS='';try{localStorage.removeItem('aib-pass')}catch(e){}showLogin('Wrong passphrase. (After 10 wrong tries it locks for 15 minutes.)');throw new Error('auth')}
+  if(j.error)throw new Error(j.error);
+  return j;
+}
+async function refresh(op,p){
+  try{
+    const prev=lastEvent;D=await call(op||'data',p);
+    const top=D.events[0]?.id||0;
+    if(prev&&top>prev&&document.hidden===false&&!op)toast('New: '+D.events[0].text);
+    lastEvent=top;render();
+  }catch(e){if(e.message!=='auth')toast(e.message)}
+}
+function showLogin(msg){$('#app').hidden=true;$('#login').hidden=false;$('#lErr').hidden=!msg;$('#lErr').textContent=msg||'';$('#pass').focus()}
+$('#lf').onsubmit=async e=>{e.preventDefault();PASS=$('#pass').value;try{D=await call('data');try{localStorage.setItem('aib-pass',PASS)}catch(e){}$('#login').hidden=true;$('#app').hidden=false;lastEvent=D.events[0]?.id||0;render()}catch(err){if(err.message!=='auth'){$('#lErr').textContent=err.message;$('#lErr').hidden=false}}};
+$('#logout').onclick=()=>{PASS='';try{localStorage.removeItem('aib-pass')}catch(e){}showLogin()};
+
+const W_=id=>D.works.find(w=>w.id===id)||{title:id,artist_name:''};
+const STAGE={awaiting_payment:'Waiting for payment',paid:'Paid, to prepare',ready:'Packed, ready',out:'Out for delivery',delivered:'Delivered / collected',held:'On hold (deposit paid)',cancelled:'Cancelled',expired:'Checkout abandoned'};
+const NEXT={paid:o=>o.how==='pickup'?'Mark collected':'Mark packed',ready:()=>'Mark out for delivery',out:()=>'Mark delivered'};
+const sales=()=>D.orders.filter(o=>o.kind==='sale'&&['paid','ready','out','delivered'].includes(o.stage));
+
+function render(){
+  document.querySelectorAll('.mtabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===tab));
+  $('#mHead').textContent={today:'Today',orders:'Orders and delivery',art:'Artworks',labels:'QR labels',inbox:'Messages',pay:'Artist payouts',sell:'Sell in person',settings:'Settings'}[tab];
+  $('#mBody').innerHTML=({today:mToday,orders:mOrders,art:mArt,labels:mLabels,inbox:mInbox,pay:mPay,sell:mSell,settings:mSettings})[tab]();
+  if(tab==='labels')document.querySelectorAll('[data-qr]').forEach(el=>{try{new QRCode(el,{text:el.dataset.qr,width:110,height:110})}catch(e){}});
+  if(tab==='sell')bindSell();
+  if(tab==='settings')bindSettings();
+}
+function mToday(){
+  const S=sales(),gross=S.reduce((s,o)=>s+o.total,0),todo=D.orders.filter(o=>['awaiting_payment','paid','ready','out'].includes(o.stage)).length,unread=D.messages.filter(m=>!m.handled).length;
+  const by={};S.forEach(o=>{const n=W_(o.work_id).artist_name;by[n]=(by[n]||0)+o.total});const mx=Math.max(1,...Object.values(by));
+  const holds=D.orders.filter(o=>o.stage==='held');
+  return `<div class="kpis"><div><b>${usd(gross)}</b>sales so far</div><div><b>${S.length}</b>works sold</div><div class="hot"><b>${todo}</b>orders to move</div><div><b>${unread}</b>unanswered messages</div></div>
+  <div class="cols"><div><h3>What just happened</h3><div class="feed">${D.events.slice(0,20).map(f=>`<div><span>${esc(f.text)}</span><time>${when(f.at)}</time></div>`).join('')||'<p class="muted">Nothing yet. New sales, holds and messages appear here and on your phone.</p>'}</div>
+  <p class="small muted">This page refreshes itself every 20 seconds.</p></div>
+  <div><h3>Sales by artist</h3><div class="bars">${Object.entries(by).map(([n,v])=>`<div><span>${esc(n)}</span><i style="width:${v/mx*100}%"></i><span>${usd(v)}</span></div>`).join('')||'<p class="muted">No sales yet.</p>'}</div>
+  <h3 style="margin-top:28px">On hold</h3>${holds.map(h=>`<p>${esc(W_(h.work_id).title)} · ${esc(h.buyer)} · deposit ${usd(h.total)} · paid ${when(h.paid_at)}</p>`).join('')||'<p class="muted">Nothing on hold.</p>'}</div></div>`;
+}
+function mOrders(){
+  const L=D.orders.filter(o=>o.stage!=='expired'||Date.now()-new Date(o.created_at)<864e5);
+  if(!L.length)return '<p class="muted">No orders yet.</p>';
+  return `<div class="scroll"><table class="stack"><thead><tr><th>Order</th><th>Work</th><th>Buyer</th><th>How</th><th>Total</th><th>Status</th><th></th></tr></thead><tbody>${L.map(o=>{const w=W_(o.work_id);return `<tr><td>#${o.no}<div class="muted small">${when(o.created_at)} · ${esc(o.via==='in_person'?'in person':'online')}</div></td><td>${esc(w.title)}<div class="muted small">${esc(w.artist_name)}${o.kind==='hold'?' · 48h hold':''}</div></td><td>${esc(o.buyer)}<div class="muted small"><a href="mailto:${esc(o.email)}">${esc(o.email)}</a>${o.phone?` · <a href="sms:${esc(o.phone)}">${esc(o.phone)}</a>`:''}</div></td><td>${o.how==='pickup'?'Collect at show':o.how==='deliver'?'LA delivery':'Ship (quote)'}${o.addr?`<div class="muted small">${esc(o.addr)}</div>`:''}</td><td>${usd(o.total)}</td><td><span class="pill s-${o.stage}">${STAGE[o.stage]}</span></td><td>${
+    NEXT[o.stage]?`<button class="ghost" data-adv="${o.no}">${NEXT[o.stage](o)}</button>`:''}${
+    o.stage==='awaiting_payment'||o.stage==='expired'?`<button class="ghost" data-paid="${o.no}">Payment received</button> `:''}${
+    o.stage==='held'?`<button class="ghost" data-h2s="${o.no}">Release hold</button> `:''}${
+    ['awaiting_payment','paid','held'].includes(o.stage)?`<button class="link" data-cancel="${o.no}">cancel</button>`:''}</td></tr>`}).join('')}</tbody></table></div>
+  <p class="small muted">"Waiting for payment" means the buyer started checkout. If Square is connected, it turns to paid by itself. If not, send them a Square payment link and tap "Payment received" once it is paid.</p>`;
+}
+function mArt(){
+  return `<p class="muted">Change a price, or mark a work sold or hidden. Changes show on the collector site straight away.</p><div class="scroll"><table class="stack"><thead><tr><th>Work</th><th>Price (USD)</th><th>Status</th><th></th></tr></thead><tbody>${D.works.map(w=>`<tr><td style="display:flex;gap:10px;align-items:center"><img class="thumb" src="${esc(w.img)}" alt=""><span>${esc(w.title)}<div class="muted small">${esc(w.artist_name)}</div></span></td><td><input inputmode="numeric" value="${w.price??''}" placeholder="on request" data-price="${esc(w.id)}" style="max-width:9em"></td><td><select data-status="${esc(w.id)}">${['available','held','sold','hidden'].map(s=>`<option ${(w.eff==='reserved'?'available':w.eff)===s?'selected':''}>${s}</option>`).join('')}</select>${w.eff==='reserved'?'<div class="muted small">someone is checking out</div>':''}</td><td><button class="ghost" data-save="${esc(w.id)}">Save</button></td></tr>`).join('')}</tbody></table></div>`;
+}
+function mLabels(){
+  return `<p class="muted noprint">Print this page (File → Print) and cut the labels out. Each code opens that work, ready to buy. Artist codes open their portfolio, for cards or NFC tags.</p><p class="noprint"><button onclick="print()">Print labels</button></p>
+  <div>${D.works.filter(w=>w.status!=='hidden').map(w=>`<div class="lbl"><b>${esc(w.title)}</b>${esc(w.artist_name)}<br>${[w.year,w.medium,w.size].filter(Boolean).map(esc).join(' · ')}<br><strong>${esc(usd(w.price))}</strong><div data-qr="${esc(SITE+'#w-'+w.id)}" style="margin-top:8px"></div><small>Scan to buy, hold or ask</small></div>`).join('')}
+  ${[['alp','Alpheus Ngoepe'],['mnc','Mncedi Madolo'],['tha','Thamsanqa Mfuphi']].map(([id,n])=>`<div class="lbl"><b>${n}</b>Contemporary artist · portfolio<div data-qr="${esc(SITE+'#a-'+id)}" style="margin-top:8px"></div><small>${esc(SITE+'#a-'+id)}</small></div>`).join('')}</div>`;
+}
+function mInbox(){
+  if(!D.messages.length)return '<p class="muted">No messages yet.</p>';
+  return `<div class="feed">${D.messages.map(m=>`<div style="${m.handled?'opacity:.55':''}"><span><b>${m.kind==='commission'?'Commission request':'Question'}</b> from ${esc(m.name)}${m.about?' about '+esc(m.about):''}<br>${esc(m.body)}<br><a href="mailto:${esc(m.email)}?subject=${encodeURIComponent('Re: '+(m.about||'your enquiry'))}">Reply to ${esc(m.email)}</a></span><span style="display:flex;flex-direction:column;align-items:flex-end;gap:4px"><time>${when(m.created_at)}</time>${m.handled?'<span class="muted small">done</span>':`<button class="ghost" data-done="${m.id}">Mark done</button>`}</span></div>`).join('')}</div>`;
+}
+function mPay(){
+  const rows={};sales().forEach(o=>{const w=W_(o.work_id),fee=(o.how==='deliver'?95:0);const g=o.total-fee;const r=rows[w.artist_name]||(rows[w.artist_name]={n:0,g:0,del:0});r.n++;r.g+=g;r.del+=o.stage==='delivered'?1:0});
+  const L=Object.entries(rows).map(([a,r])=>{const card=r.g*0.026,c=(r.g-card)*0.25;return {a,...r,card,c,p:r.g-card-c}});
+  const tot=L.reduce((s,r)=>s+r.p,0);
+  return `<p class="muted">For each sale: the card fee (about 2.6%) comes off first, then the 25% commission. The rest is the artist's. LA delivery fees are left out. Shipping costs are taken off once they are known.</p>
+  ${L.length?`<div class="scroll"><table class="stack"><thead><tr><th>Artist</th><th>Works sold</th><th>Delivered</th><th>Sales</th><th>Card fees</th><th>Commission</th><th>Artist is paid</th></tr></thead><tbody>${L.map(r=>`<tr><td>${esc(r.a)}</td><td>${r.n}</td><td>${r.del}</td><td>${usd(r.g)}</td><td>${usd(r.card)}</td><td>${usd(r.c)}</td><td><b>${usd(r.p)}</b></td></tr>`).join('')}</tbody></table></div>
+  <div class="kpis" style="margin-top:22px;border:0"><div class="hot"><b>${usd(tot)}</b>owed to artists</div></div>
+  <p>Pay each artist through Wise once their works are delivered. Wise converts to rand and pays into their South African bank account.</p>`:'<p class="muted">No sales yet.</p>'}`;
+}
+function mSell(){
+  const avail=D.works.filter(w=>w.eff==='available'&&w.price);
+  return `<form id="sf" style="max-width:640px"><p class="muted">For a buyer standing in front of you. Take payment on the Square reader or the Square app first, then record the sale here. The work is marked sold everywhere.</p>
+  <label for="sWork">Work</label><select id="sWork">${avail.map(w=>`<option value="${esc(w.id)}">${esc(w.title)} · ${esc(w.artist_name)} · ${usd(w.price)}</option>`).join('')}</select>
+  <div class="two"><div><label for="sName">Buyer's name</label><input id="sName" required></div><div><label for="sPhone">Mobile</label><input id="sPhone" type="tel"></div></div>
+  <label for="sEmail">Email</label><input id="sEmail" type="email" required>
+  <label for="sHow">How they get it</label><select id="sHow"><option value="pickup">Taking it now / collecting at the show</option><option value="deliver">Deliver in Los Angeles (+$95)</option><option value="ship">Ship elsewhere (quote)</option></select>
+  <div id="sAddrBox" hidden><label for="sAddr">Address</label><input id="sAddr"></div>
+  <p><button type="submit">Record sale</button></p></form>`;
+}
+function bindSell(){
+  const f=$('#sf');if(!f)return;
+  $('#sHow').onchange=()=>{$('#sAddrBox').hidden=$('#sHow').value==='pickup'};
+  f.onsubmit=async e=>{e.preventDefault();await refresh('sell_in_person',{work:$('#sWork').value,buyer:$('#sName').value.trim(),email:$('#sEmail').value.trim(),phone:$('#sPhone').value.trim(),addr:$('#sAddr').value.trim(),how:$('#sHow').value});toast('Sale recorded.');tab='orders';render()};
+}
+function mSettings(){
+  const s=D.settings;
+  const row=(k,label,help,type='text',val='')=>`<div class="row"><label for="st-${k}">${label}</label><p class="small muted" style="margin:0 0 6px">${help}</p><div style="display:flex;gap:8px"><input id="st-${k}" type="${type}" value="${esc(val)}" autocomplete="off"><button class="ghost" data-set="${k}">Save</button></div></div>`;
+  return `<div class="settings" style="max-width:720px">
+  <h3>Phone alerts</h3><p>Install the free <b>ntfy</b> app on your phone, tap +, and subscribe to this topic. Every sale, hold and message then arrives as a notification: <b>${esc(s.ntfy_topic||'not set')}</b>. Keep the topic private.</p>
+  ${row('alert_email','Email alerts to','Your email address. Email alerts also need the Resend key below.','email',s.alert_email)}
+  ${row('resend_key','Resend key (optional)',s.resend_ready?'Connected.':'From resend.com. Leave empty to use phone alerts only.','password')}
+  <h3 style="margin-top:28px">Square payments ${s.square_ready?'<span class="s-delivered">connected ('+esc(s.square_env||'sandbox')+')</span>':'<span class="err">not connected</span>'}</h3>
+  <p class="small muted">From the Square Developer Dashboard: create an application, then copy its access token and your location ID. Use "sandbox" to test with fake cards, then switch to "production".</p>
+  ${row('square_token','Access token',s.square_ready?'Saved. Paste a new one to replace it.':'Not set.','password')}
+  ${row('square_location','Location ID','Shown under Locations in the Square Developer Dashboard.')}
+  ${row('square_env','Mode','Type sandbox or production.','text',s.square_env)}
+  <div class="row"><label>Webhook</label><p class="small muted">In Square: Webhooks → Add subscription → event "payment.updated", with this URL. Then paste the signature key below. This lets sales mark themselves paid.</p><p><code style="word-break:break-all">${esc(HOOK)}</code></p></div>
+  ${row('square_sig_key','Webhook signature key',s.square_hook?'Saved.':'Not set.','password')}
+  <h3 style="margin-top:28px">Sale details</h3>
+  ${row('delivery_fee','LA delivery fee (USD)','Charged when a buyer picks LA delivery.','text',s.delivery_fee)}
+  <h3 style="margin-top:28px">Passphrase</h3>
+  <div class="row"><label for="np">New passphrase</label><div style="display:flex;gap:8px"><input id="np" type="password" autocomplete="new-password"><button class="ghost" id="setPass">Change</button></div></div>
+  </div>`;
+}
+function bindSettings(){
+  document.querySelectorAll('[data-set]').forEach(b=>b.onclick=async()=>{const k=b.dataset.set;await refresh('setting',{key:k,value:$('#st-'+k).value.trim()});toast('Saved.')});
+  $('#setPass').onclick=async()=>{const v=$('#np').value;try{await call('passphrase',{value:v});PASS=v;try{localStorage.setItem('aib-pass',v)}catch(e){}toast('Passphrase changed.');$('#np').value=''}catch(e){if(e.message!=='auth')toast(e.message)}};
+}
+document.addEventListener('click',async e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.t){tab=t.dataset.t;return render()}
+  if(t.dataset.adv)return refresh('advance',{no:+t.dataset.adv});
+  if(t.dataset.paid)return refresh('mark_paid',{no:+t.dataset.paid});
+  if(t.dataset.h2s)return refresh('hold_to_sale',{no:+t.dataset.h2s});
+  if(t.dataset.cancel){if(t.dataset.sure){return refresh('cancel',{no:+t.dataset.cancel})}t.dataset.sure=1;t.textContent='tap again to cancel';return}
+  if(t.dataset.done)return refresh('handled',{id:+t.dataset.done});
+  if(t.dataset.save){const id=t.dataset.save;await refresh('set_work',{id,price:document.querySelector(`[data-price="${id}"]`).value.replace(/[^0-9]/g,''),status:document.querySelector(`[data-status="${id}"]`).value});toast('Saved.')}
+});
+setInterval(()=>{if(PASS&&!$('#app').hidden&&!document.querySelector('#mBody input:focus,#mBody select:focus,#mBody textarea:focus'))refresh()},20000);
+if(PASS){call('data').then(d=>{D=d;lastEvent=d.events[0]?.id||0;$('#app').hidden=false;render()}).catch(()=>{})}else showLogin();
+}
+</script>
+</body>
+</html>
