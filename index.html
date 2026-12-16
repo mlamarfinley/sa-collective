@@ -1,73 +1,316 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>South African Collective · Art in Black</title>
-<meta name="description" content="Contemporary art from Johannesburg at ABFF Los Angeles. Buy, hold or commission work from the South African Collective.">
+<title>South African Collective · ABFF Los Angeles 2027</title>
+<meta name="description" content="Contemporary art from Johannesburg at ABFF Los Angeles, May 20–23, 2027. Buy, hold or commission work by Alpheus Ngoepe, Mncedi Madolo and Thamsanqa Mfuphi.">
 <meta name="robots" content="noindex">
+<meta property="og:title" content="South African Collective · ABFF Los Angeles 2027">
+<meta property="og:image" content="img/alp_p3_1.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.css">
+<style>
+:root{--bg:#fff;--ink:#0d0d0c;--mute:#6b6a66;--rule:#e4e2dd;--soft:#f3f2ef;--acc:#e8451e;--x:clamp(18px,4.5vw,72px)}
+body{background:#fff;color:var(--ink)}
+.disp{font-family:Archivo,sans-serif;font-weight:800;font-stretch:125%;letter-spacing:-.02em;line-height:.92}
+.cond{font-family:Archivo,sans-serif;font-weight:800;font-stretch:62%;letter-spacing:-.01em;line-height:.86}
+.px{padding-inline:var(--x)}
+.eyebrow{font-size:14px;color:var(--mute);display:flex;gap:14px;align-items:center}
+.eyebrow:before{content:"";width:28px;height:1px;background:currentColor}
+a.btn,button.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border:1px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none;font-weight:600;border-radius:0}
+a.btn.line,button.btn.line{background:transparent;color:var(--ink)}
+a.btn:hover,button.btn:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+.arrow{transition:transform .3s}.btn:hover .arrow{transform:translateX(4px)}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;align-items:center;gap:28px;padding:14px var(--x);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--rule);color:var(--ink)}
+.nav .mark{font-family:Archivo;font-weight:800;font-stretch:125%;font-size:17px;margin-right:auto;text-decoration:none;color:var(--ink)}
+.nav a{color:var(--ink);text-decoration:none;font-size:15px}
+.nav a:hover{text-decoration:underline}
+.nav .navlinks{display:flex;gap:26px}
+@media(max-width:820px){.nav .navlinks{display:none}}
+
+/* hero */
+.hero2{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-top:90px;overflow:hidden;position:relative}
+.hero2 h1{font-size:8.4vw;margin:0;white-space:nowrap}
+.hero2 h1 .l{display:block;overflow:hidden}
+.hero2 h1 .l span{display:inline-block}
+.hero2 h1 .acc{color:var(--acc)}
+.strip{display:flex;gap:18px;width:max-content;animation:drift 70s linear infinite;margin:clamp(14px,2vw,26px) 0}
+.strip img{height:clamp(150px,22vw,300px);width:auto;display:block}
+@keyframes drift{to{transform:translateX(-50%)}}
+.hero2 .foot{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;padding-block:22px 30px;border-top:1px solid var(--ink);margin-top:clamp(12px,2vw,24px)}
+.hero2 .foot p{margin:0;max-width:34em;font-size:17px}
+
+/* ticker */
+.ticker{background:var(--ink);color:#fff;overflow:hidden;white-space:nowrap;padding:16px 0;font-family:Archivo;font-stretch:125%;font-weight:600;font-size:clamp(16px,1.6vw,22px)}
+.ticker div{display:inline-block;animation:drift 40s linear infinite}
+.ticker i{font-style:normal;color:var(--acc);margin:0 22px}
+
+/* statement */
+.statement{padding-block:clamp(80px,13vw,190px)}
+.statement p{font-family:Archivo;font-weight:600;font-stretch:110%;font-size:clamp(26px,3.9vw,58px);line-height:1.08;letter-spacing:-.015em;max-width:1150px;margin:0}
+.statement .w{opacity:.14}
+.statement .facts2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:clamp(50px,7vw,100px);border-top:1px solid var(--ink);padding-top:22px}
+.facts2 b{display:block;font-family:Archivo;font-weight:800;font-stretch:125%;font-size:clamp(34px,4.6vw,68px);line-height:1}
+.facts2 span{color:var(--mute);font-size:15px}
+
+/* featured */
+.feat{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);min-height:100svh;background:var(--soft)}
+.feat .img{overflow:hidden;display:flex;align-items:center;justify-content:center;padding:clamp(30px,6vw,90px)}
+.feat .img img{max-height:82svh;width:auto;box-shadow:0 30px 60px rgba(0,0,0,.25)}
+.feat .txt{padding:clamp(30px,6vw,90px) var(--x) clamp(30px,6vw,90px) 0;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.feat h2{font-size:clamp(44px,6.4vw,104px)}
+.feat dl{display:grid;grid-template-columns:auto 1fr;gap:8px 24px;margin:8px 0;border-top:1px solid var(--rule);padding-top:16px}
+.feat dt{color:var(--mute)}.feat dd{margin:0}
+
+/* works */
+.workshead{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;padding-top:clamp(80px,10vw,150px)}
+.workshead h2{font-size:clamp(64px,11vw,190px)}
+.filters{margin:26px 0 40px}
+.filters button{border-radius:0}
+.masonry{columns:3 280px;column-gap:clamp(18px,2.6vw,40px)}
+.masonry .work{display:block;break-inside:avoid;margin-bottom:clamp(30px,4vw,56px);width:100%}
+.masonry .pic{background:none;padding:0;aspect-ratio:auto;overflow:hidden;display:block}
+.masonry .pic img{width:100%;height:auto;transition:transform .8s cubic-bezier(.2,.7,.2,1);box-shadow:none}
+.masonry .work:hover .pic img{transform:scale(1.04)}
+.masonry .meta{border-top:0;margin-top:12px;padding-top:0}
+.masonry .t{font-family:Archivo;font-stretch:110%;font-weight:700;font-size:18px}
+
+/* artists */
+.chap{border-top:1px solid var(--ink);padding-block:clamp(50px,7vw,110px)}
+.chap .name{font-size:clamp(60px,12vw,210px);margin:0 0 clamp(26px,4vw,50px)}
+.chap .row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:start}
+.chap .row.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.chap .row.flip .media{order:2}
+.chap .media img{width:100%}
+.chap .media .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.chap blockquote{margin:0 0 24px;font-family:Archivo;font-stretch:110%;font-weight:600;font-size:clamp(24px,2.6vw,38px);line-height:1.1;letter-spacing:-.01em}
+.chap blockquote:before{content:"“";color:var(--acc)}
+.chap blockquote:after{content:"”";color:var(--acc)}
+.chap .line2{color:var(--mute);margin:0 0 16px}
+.chap .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+
+/* film */
+.film{background:var(--ink);color:#fff;padding-block:clamp(70px,9vw,140px)}
+.film .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,5vw,70px);align-items:end;margin-bottom:clamp(30px,4vw,50px)}
+.film h2{font-size:clamp(40px,6.2vw,120px);color:#fff;overflow-wrap:anywhere}
+.film p{color:#c9c6bf;max-width:34em}
+.film video{width:100%;display:block;background:#000}
+.reel{display:flex;gap:14px;overflow-x:auto;margin-top:18px;scrollbar-width:none}
+.reel img{height:clamp(140px,18vw,240px);width:auto;flex:none}
+
+/* how */
+.how2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.how2 > div{border-left:1px solid var(--rule);padding:8px 26px 8px 22px}
+.how2 > div:first-child{border-left:1px solid var(--ink)}
+.how2 b{display:block;font-family:Archivo;font-stretch:125%;font-weight:800;font-size:22px;margin:10px 0 8px}
+.how2 .k{font-family:Archivo;font-stretch:62%;font-weight:800;font-size:64px;line-height:1;color:var(--acc)}
+
+/* visit + faq */
+.visit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(30px,6vw,100px);padding-block:clamp(80px,10vw,150px)}
+.visit h2{font-size:clamp(48px,7vw,110px)}
+details{border-top:1px solid var(--rule);padding:18px 0}
+details:last-child{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;font-family:Archivo;font-stretch:110%;font-weight:700;font-size:20px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--acc);font-size:26px;line-height:1}
+details[open] summary:after{content:"–"}
+details p{color:#3d3c39;margin:12px 0 0;max-width:40em}
+
+/* commission tweaks */
+.commission{background:var(--ink)}
+.commission h2{font-size:clamp(44px,6vw,96px)}
+
+/* footer */
+.bigfoot{background:var(--acc);color:#0d0d0c;overflow:hidden;padding-top:clamp(50px,6vw,90px)}
+.bigfoot .mark2{font-size:11vw;white-space:nowrap;margin:0;line-height:.8;transform:translateY(.12em)}
+.bigfoot .cols3{display:flex;gap:40px;flex-wrap:wrap;justify-content:space-between;padding-bottom:40px}
+.bigfoot a{color:inherit}
+
+/* reveal */
+.rv{will-change:transform,opacity}
+@media(max-width:820px){
+  .hero2{min-height:0;padding-top:110px}
+  .bigfoot .cols3{gap:4px 40px}
+  .feat,.chap .row,.chap .row.flip,.film .grid2,.visit{grid-template-columns:minmax(0,1fr)}
+  .chap .row.flip .media{order:0}
+  .feat .txt{padding:0 var(--x) 50px}
+  .how2,.statement .facts2{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
+  .how2 > div:nth-child(3){border-left:1px solid var(--ink)}
+}
+@media(prefers-reduced-motion:reduce){.strip,.ticker div{animation:none}.statement .w{opacity:1}}
+</style>
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <div class="brand">South African Collective <span>·</span> Art in Black</div>
-  <button id="toDisplay" class="ghost">Display screen</button>
-</div></header>
+<nav class="nav" aria-label="Main">
+  <a class="mark" href="#top">SA Collective</a>
+  <div class="navlinks"><a href="#works">Works</a><a href="#artists">Artists</a><a href="#film">Film</a><a href="#commission">Commission</a><a href="#visit">Visit</a></div>
+  <a href="https://wa.me/27788701417" target="_blank" rel="noopener">Talk to us</a>
+</nav>
 
 <main id="collect">
-  <section class="band"><div class="wrap hero">
-    <img src="img/alp_p3_1.jpg" alt="In tune is on, by Alpheus Ngoepe">
-    <div>
-      <p class="muted">ABFF Los Angeles · May 20–23, 2027</p>
-      <h1>Contemporary art from Johannesburg, on view and for sale</h1>
-      <p>Buy a work right here, hold it while you decide, or meet us at the show. Every piece can be collected in person or delivered anywhere in Los Angeles.</p>
-      <div class="facts"><div><b id="fWorks">–</b>works available</div><div><b>3</b>artists</div><div><b>22</b>works sold in 2026</div></div>
-      <div class="cta"><button id="browse">See the works</button><button class="ghost" id="goCommission">Commission an artist</button></div>
+<section class="hero2" id="top">
+  <div class="px">
+    <p class="eyebrow">The South African Collective · Art in Black Foundation · ABFF Los Angeles</p>
+    <h1 class="disp"><span class="l"><span>Johannesburg,</span></span></h1>
+  </div>
+  <div class="strip" id="strip" aria-hidden="true"></div>
+  <div class="px">
+    <h1 class="disp" aria-hidden="true" style="text-align:right"><span class="l"><span class="acc">in Los Angeles.</span></span></h1>
+    <div class="foot">
+      <p>Paintings, collage and textile works by three artists from Johannesburg. Scan any wall label to buy in a minute, hold a piece while you decide, or commission something new.</p>
+      <div class="cta"><a class="btn" href="#works">See the works <span class="arrow">→</span></a><a class="btn line" href="#display" id="toDisplay2">Display screen</a></div>
     </div>
-  </div></section>
+  </div>
+</section>
 
-  <section class="band" style="padding-top:0"><div class="wrap how">
-    <div><b>Scan or tap</b>Every wall label has a QR code that opens the work here.</div>
-    <div><b>Buy in a minute</b>Pay securely by card or Apple Pay through Square.</div>
-    <div><b>Collect or deliver</b>Take it home from the show, or we deliver across LA.</div>
-    <div><b>Talk to a curator</b>Prefer a conversation? Ask a question or meet us in person.</div>
-  </div></section>
+<div class="ticker" aria-hidden="true"><div><span>ABFF Los Angeles</span><i>✦</i><span>May 20–23, 2027</span><i>✦</i><span>Scan any label to buy</span><i>✦</i><span>Delivered across LA</span><i>✦</i><span>Commissions open</span><i>✦</i><span>ABFF Los Angeles</span><i>✦</i><span>May 20–23, 2027</span><i>✦</i><span>Scan any label to buy</span><i>✦</i><span>Delivered across LA</span><i>✦</i><span>Commissions open</span><i>✦</i></div></div>
 
-  <section class="band" id="works"><div class="wrap">
-    <h2>The works</h2>
-    <div class="filters" id="filters" role="group" aria-label="Filter by artist"></div>
-    <div class="grid" id="grid"><p class="muted">Loading the works…</p></div>
-  </div></section>
+<section class="statement px">
+  <p id="stmt">Three artists from the studios of Johannesburg. One works in layered paint, one in collage, one in blankets and prison cloth. In 2026, twenty-two of their works went home with collectors in Miami. This May, the collective comes to Los Angeles.</p>
+  <div class="facts2">
+    <div><b id="fWorks">–</b><span>works available now</span></div>
+    <div><b>3</b><span>artists, all based in Johannesburg</span></div>
+    <div><b>22</b><span>works collected in 2026</span></div>
+    <div><b>48h</b><span>holds while you decide</span></div>
+  </div>
+</section>
 
-  <section class="band"><div class="wrap">
-    <h2>The artists</h2>
-    <div id="artists"></div>
-  </div></section>
+<section class="feat" aria-label="Featured work">
+  <div class="img"><img class="rv" id="featImg" src="img/alp_p3_1.jpg" alt="In tune is on, by Alpheus Ngoepe, 2026"></div>
+  <div class="txt">
+    <p class="eyebrow">Featured work</p>
+    <h2 class="disp">In tune is on</h2>
+    <p>Alpheus Ngoepe's largest new canvas, painted in 2026. Words surface and dissolve in layers of colour, like a diary written in paint.</p>
+    <dl><dt>Artist</dt><dd>Alpheus Ngoepe</dd><dt>Medium</dt><dd>Acrylic on canvas</dd><dt>Size</dt><dd>210 × 143 cm</dd><dt>Price</dt><dd id="featPrice">$3,520</dd></dl>
+    <div class="cta"><button class="btn" data-w="alp04">View and buy <span class="arrow">→</span></button></div>
+  </div>
+</section>
 
-  <section class="band commission" id="commission"><div class="wrap cols">
-    <div>
-      <h2>Commission a piece</h2>
-      <p>Every artist in the collective takes commissions. Tell us the size, the feeling and the budget. We pass it to the artist and come back with a sketch, a price and a timeline.</p>
+<section class="px" id="works">
+  <div class="workshead"><h2 class="cond">The works</h2><p class="muted" style="max-width:26em;margin:0">Every work can be bought here, held for 48 hours, or asked about. Pieces marked "price on request" are priced by conversation.</p></div>
+  <div class="filters" id="filters" role="group" aria-label="Filter by artist"></div>
+  <div class="masonry" id="grid"><p class="muted">Loading the works…</p></div>
+</section>
+
+<section class="px" id="artists" style="padding-top:clamp(60px,8vw,120px)">
+  <p class="eyebrow">The artists</p>
+
+  <article class="chap rv">
+    <h2 class="name cond">Alpheus Ngoepe</h2>
+    <div class="row">
+      <div class="media"><img src="img/alp_p2_3.jpg" alt="Richard Marx's dog died, by Alpheus Ngoepe" loading="lazy"><div class="pair"><img src="img/alp_p4_2.jpg" alt="" loading="lazy"><img src="img/alp_p3_3.jpg" alt="" loading="lazy"></div></div>
+      <div>
+        <blockquote>Layered marks and strokes that read like journal entries without words.</blockquote>
+        <p class="line2">Born 1995, Lephalale · August House Studios, Johannesburg</p>
+        <p>Alpheus starts from photographs of street life and everyday moments, then turns them into colour and text: stories of self-reflection, identity and the city around him. His work is shown by Camps Bay Gallery in Cape Town, and he is an ambassador for the Smile Foundation.</p>
+        <p class="muted">Ten paintings available, unframed on stretchers. Canvases can come off the stretcher and be rolled to travel. He also paints a black abstract to order.</p>
+        <div class="acts"><button class="btn" data-fa="alp">See his works <span class="arrow">→</span></button><button class="btn line" data-ap="alp">Portfolio</button><button class="btn line" data-ca="alp">Commission</button></div>
+      </div>
     </div>
-    <form id="cForm">
-      <label for="cArtist">Artist</label><select id="cArtist"></select>
-      <div class="two"><div><label for="cSize">Size</label><select id="cSize"><option>Small (under 80 cm)</option><option>Medium (80–150 cm)</option><option>Large (over 150 cm)</option></select></div>
-      <div><label for="cBudget">Budget (USD)</label><select id="cBudget"><option>$1,000–$2,000</option><option>$2,000–$4,000</option><option>$4,000+</option></select></div></div>
-      <label for="cName">Your name</label><input id="cName" required autocomplete="name">
-      <label for="cEmail">Email</label><input id="cEmail" type="email" required autocomplete="email">
-      <label for="cNote">What would you like?</label><textarea id="cNote" rows="3"></textarea>
-      <p><button type="submit">Send commission request</button></p>
-      <p id="cDone" class="done" hidden>Request sent. Allana will reply within a day.</p>
-      <p id="cErr" class="err" hidden></p>
-    </form>
-  </div></section>
+  </article>
 
-  <footer class="band small muted"><div class="wrap">Curated by Allana Foster-Finley, Cur8Africa, with the Art in Black Foundation.</div></footer>
+  <article class="chap rv">
+    <h2 class="name cond" style="text-align:right">Mncedi Madolo</h2>
+    <div class="row flip">
+      <div class="media"><img src="img/mnc_p1_0.jpg" alt="Mncedi Madolo in his studio" loading="lazy"><div class="pair"><img src="img/mnc_p3_0.jpg" alt="" loading="lazy"><img src="img/mnc_p6_0.jpg" alt="" loading="lazy"></div></div>
+      <div>
+        <blockquote>Darkness, not as absence but as a generative space of memory.</blockquote>
+        <p class="line2">Born 1988 · Johannesburg · Collage and mixed media</p>
+        <p>Mncedi's collages move between African spirituality, city life and decolonial thought. Fragmented imagery, archival references and found material build works that feel both historical and speculative, asking how African identities are kept, erased and reimagined in the city.</p>
+        <p class="muted">The collective's top seller in 2026: six works collected in three days. Twelve collages available, prices on request.</p>
+        <div class="acts"><button class="btn" data-fa="mnc">See his works <span class="arrow">→</span></button><button class="btn line" data-ap="mnc">Portfolio</button><button class="btn line" data-ca="mnc">Commission</button></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="chap rv">
+    <h2 class="name cond">Thamsanqa Mfuphi</h2>
+    <div class="row">
+      <div class="media"><img src="img/tha_portraits.jpg" alt="Two portrait works by Thamsanqa Mfuphi, made on blankets" loading="lazy"><div class="pair"><img src="img/tha_procession.jpg" alt="" loading="lazy"><img src="img/tha_hat.jpg" alt="" loading="lazy"></div></div>
+      <div>
+        <blockquote>Inkunzi Isematholeni: the leaders of tomorrow come from the youth of today.</blockquote>
+        <p class="line2">Born 1998, Estcourt · August House, Johannesburg</p>
+        <p>Thamsanqa was orphaned young and survived years of abuse. He makes portraits from what remains: recycled blankets, prison clothing and objects once carried by others, turning materials of hardship into faces full of dignity.</p>
+        <p class="muted">New works are made by commission. Watch the film below, then tell us what you would like him to make.</p>
+        <div class="acts"><button class="btn" data-ca="tha">Commission Thamsanqa <span class="arrow">→</span></button><button class="btn line" data-ap="tha">Portfolio</button></div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section class="film" id="film">
+  <div class="px">
+    <div class="grid2"><p class="eyebrow" style="color:#c9c6bf">A short film · 3 minutes</p><h2 class="disp">Inkunzi Isematholeni</h2></div>
+    <video src="film.mp4" poster="img/tha_studio.jpg" controls preload="none" playsinline></video>
+    <div class="reel" aria-label="Stills from the film"><img src="img/tha_artist.jpg" alt="Thamsanqa Mfuphi" loading="lazy"><img src="img/tha_procession.jpg" alt="" loading="lazy"><img src="img/tha_window.jpg" alt="" loading="lazy"><img src="img/tha_hat.jpg" alt="" loading="lazy"><img src="img/tha_portraits.jpg" alt="" loading="lazy"></div>
+    <p style="margin-top:28px">A portrait of Thamsanqa Mfuphi at work in his Johannesburg studio, and the story behind the series.</p>
+  </div>
+</section>
+
+<section class="px" style="padding-block:clamp(80px,10vw,150px)" aria-label="How buying works">
+  <h2 class="cond" style="font-size:clamp(56px,9vw,150px);margin:0 0 clamp(30px,5vw,60px)">Buy it in a minute</h2>
+  <div class="how2">
+    <div><span class="k">Scan</span><b>Every label has a code</b>Point your phone at the label beside any work, or tap a work on this page.</div>
+    <div><span class="k">Pay</span><b>Card or Apple Pay</b>Secure checkout through Square. Your receipt arrives by email.</div>
+    <div><span class="k">Hold</span><b>Or take 48 hours</b>A 20% deposit holds a work while you decide. It comes off the price or is refunded.</div>
+    <div><span class="k">Home</span><b>Collect or deliver</b>Take it from the show, have it delivered across Los Angeles, or shipped anywhere.</div>
+  </div>
+</section>
+
+<section class="band commission" id="commission"><div class="wrap cols">
+  <div>
+    <h2 class="disp">Commission a piece</h2>
+    <p>Every artist in the collective takes commissions. Tell us the size, the feeling and the budget. We pass it to the artist and come back with a sketch, a price and a timeline.</p>
+    <p class="small" style="color:#bbb">Alpheus paints his black abstract to order for $3,450. Thamsanqa makes new textile portraits to order.</p>
+  </div>
+  <form id="cForm">
+    <label for="cArtist">Artist</label><select id="cArtist"></select>
+    <div class="two"><div><label for="cSize">Size</label><select id="cSize"><option>Small (under 80 cm)</option><option>Medium (80–150 cm)</option><option>Large (over 150 cm)</option></select></div>
+    <div><label for="cBudget">Budget (USD)</label><select id="cBudget"><option>$1,000–$2,000</option><option>$2,000–$4,000</option><option>$4,000+</option></select></div></div>
+    <label for="cName">Your name</label><input id="cName" required autocomplete="name">
+    <label for="cEmail">Email</label><input id="cEmail" type="email" required autocomplete="email">
+    <label for="cNote">What would you like?</label><textarea id="cNote" rows="3"></textarea>
+    <p><button type="submit">Send commission request</button></p>
+    <p id="cDone" class="done" hidden>Request sent. Allana will reply within a day.</p>
+    <p id="cErr" class="err" hidden></p>
+  </form>
+</div></section>
+
+<section class="visit px" id="visit">
+  <div>
+    <p class="eyebrow">Visit</p>
+    <h2 class="disp">Find us at ABFF</h2>
+    <p style="font-size:19px;margin-top:22px">American Black Film Festival, Los Angeles<br>May 20–23, 2027<br><span class="muted">Hotel venue to be announced</span></p>
+    <p>Come and see the work in person. Allana Foster-Finley, the collective's curator, will be there all four days and can sell any piece to you face to face.</p>
+    <div class="cta" style="margin-top:20px"><a class="btn" href="https://wa.me/27788701417" target="_blank" rel="noopener">WhatsApp Allana <span class="arrow">→</span></a><a class="btn line" href="mailto:Allana@cur8africa.art">Email</a></div>
+  </div>
+  <div>
+    <details open><summary>How does delivery work in Los Angeles?</summary><p>Choose "Deliver in Los Angeles" at checkout. An insured art courier collects your work from the show and brings it to your address within three days after the festival.</p></details>
+    <details><summary>Can I take a painting on a plane?</summary><p>Alpheus Ngoepe's canvases come off the stretcher and can be rolled into a tube for travel. Ask us and we will prepare it for you.</p></details>
+    <details><summary>I live outside LA. Can you ship?</summary><p>Yes. Choose "Ship anywhere else". You pay for the work, and we email an insured shipping quote before anything ships.</p></details>
+    <details><summary>How does a 48-hour hold work?</summary><p>A 20% deposit reserves the work for 48 hours. If you buy, it comes off the price. If you decide not to, it is refunded.</p></details>
+    <details><summary>Some works say "price on request". Why?</summary><p>Mncedi Madolo prices his collages in conversation. Tap "Ask for the price" on any of his works and Allana will reply, usually within the hour during the show.</p></details>
+    <details><summary>How are the artists paid?</summary><p>The artists receive the majority of every sale, paid directly to their South African bank accounts once your work is delivered.</p></details>
+  </div>
+</section>
 </main>
 
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Artwork"><div class="panel" id="panel"></div></div>
+<footer class="bigfoot">
+  <div class="px cols3">
+    <p>Curated by Allana Foster-Finley, Cur8Africa<br>with the Art in Black Foundation</p>
+    <p><a href="mailto:Allana@cur8africa.art">Allana@cur8africa.art</a><br><a href="https://wa.me/27788701417" target="_blank" rel="noopener">WhatsApp +27 78 870 1417</a></p>
+    <p><a href="#works">Works</a> · <a href="#artists">Artists</a> · <a href="#commission">Commission</a> · <a href="#display" id="toDisplay3">Display screen</a></p>
+  </div>
+  <p class="mark2 disp px" aria-hidden="true"><span style="display:inline-block">SA Collective</span></p>
+</footer>
+<button id="toDisplay" hidden></button>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Artwork"><div class="panel" id="panel" data-lenis-prevent></div></div>
 
 <div class="display" id="display" aria-label="Display screen">
   <img id="dImg" alt="">
@@ -84,6 +327,9 @@
 </div>
 <div class="toast" id="toast" role="status"></div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 {
@@ -110,12 +356,14 @@ let filter='all';
 function renderC(){
   $('#fWorks').textContent=W.filter(w=>w.status==='available').length;
   $('#filters').innerHTML=[['all','All artists'],...ARTISTS.filter(a=>W.some(w=>w.artist===a.id)).map(a=>[a.id,a.name])].map(([k,n])=>`<button data-f="${k}" aria-pressed="${filter===k}">${esc(n)}</button>`).join('');
-  if(W.length)$('#grid').innerHTML=W.filter(w=>filter==='all'||w.artist===filter).map(w=>`<button class="work" data-w="${esc(w.id)}" aria-label="${esc(w.title)} by ${esc(w.artist_name)}"><div class="pic"><img loading="lazy" src="${esc(w.img)}" alt=""></div><div class="meta"><div><div class="t">${esc(w.title)}</div><div class="muted small">${esc(w.artist_name)}</div></div><div class="small">${statusText(w.status)||esc(usd(w.price))}</div></div></button>`).join('');
-  $('#artists').innerHTML=ARTISTS.map(a=>`<div class="artist">${a.video?`<video src="${a.video}" poster="${a.poster}" controls preload="none" playsinline></video>`:`<img src="${a.img}" alt="${esc(a.name)}">`}<div><h3 style="font-size:28px">${esc(a.name)}</h3><p class="muted">${esc(a.line)}</p><p>${esc(a.bio)}</p>${W.some(w=>w.artist===a.id)?`<button class="ghost" data-fa="${a.id}">See ${esc(a.name.split(' ')[0])}'s works</button>`:`<button class="ghost" data-ca="${a.id}">Commission ${esc(a.name.split(' ')[0])}</button>`} <button class="link" data-ap="${a.id}">Full portfolio</button></div></div>`).join('');
+  if(W.length)$('#grid').innerHTML=W.filter(w=>filter==='all'||w.artist===filter).map(w=>`<button class="work" data-w="${esc(w.id)}" aria-label="${esc(w.title)} by ${esc(w.artist_name)}"><span class="pic"><img loading="lazy" src="${esc(w.img)}" alt=""></span><span class="meta"><span><span class="t">${esc(w.title)}</span><span class="muted small" style="display:block">${esc(w.artist_name)}</span></span><span class="small">${statusText(w.status)||esc(usd(w.price))}</span></span></button>`).join('');
+  const f=W.find(w=>w.id==='alp04');if(f)$('#featPrice').innerHTML=f.status==='sold'?'<span class="sold">Sold</span>':f.status==='held'?'On hold':esc(usd(f.price));
+  if(W.length&&!$('#strip').children.length){const pics=W.filter(w=>w.status!=='sold').slice(0,12);const h=pics.map(w=>`<img src="${esc(w.img)}" alt="">`).join('');$('#strip').innerHTML=h+h;}
+  window.dispatchEvent(new Event('aib:render'));
   if(!$('#cArtist').options.length)$('#cArtist').innerHTML=ARTISTS.map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join('');
 }
-function openSheet(html){$('#panel').innerHTML=html;$('#sheet').classList.add('open');document.body.style.overflow='hidden';$('#close')?.focus()}
-function closeSheet(){$('#sheet').classList.remove('open');document.body.style.overflow='';if(/^#(w|a|paid)-/.test(location.hash))history.replaceState(null,'',base+'#');renderC()}
+function openSheet(html){window.__lenis?.stop();$('#panel').innerHTML=html;$('#sheet').classList.add('open');document.body.style.overflow='hidden';$('#close')?.focus()}
+function closeSheet(){window.__lenis?.start();$('#sheet').classList.remove('open');document.body.style.overflow='';if(/^#(w|a|paid)-/.test(location.hash))history.replaceState(null,'',base+'#');renderC()}
 function openWork(id){
   const w=W.find(x=>x.id===id);if(!w)return;
   const can=w.status==='available';
@@ -136,7 +384,7 @@ function openWork(id){
   $('#buy')&&($('#buy').onclick=()=>checkout(w,'sale'));
   $('#hold')&&($('#hold').onclick=()=>checkout(w,'hold'));
   const askF=()=>askForm(w);$('#ask').onclick=askF;$('#ask2')&&($('#ask2').onclick=askF);
-  $('#comm').onclick=()=>{closeSheet();$('#cArtist').value=w.artist;$('#commission').scrollIntoView({behavior:'smooth'})};
+  $('#comm').onclick=()=>{closeSheet();$('#cArtist').value=w.artist;goTo('#commission')};
 }
 function openArtist(id){
   const a=ARTISTS.find(x=>x.id===id);if(!a)return;
@@ -149,7 +397,7 @@ function openArtist(id){
   ${ws.length?`<h3 style="margin:36px 0 18px">Works</h3><div class="grid">${ws.map(w=>`<button class="work" data-w="${esc(w.id)}"><div class="pic"><img loading="lazy" src="${esc(w.img)}" alt=""></div><div class="meta"><div class="t">${esc(w.title)}</div><div class="small">${statusText(w.status)||esc(usd(w.price))}</div></div></button>`).join('')}</div>`:''}`);
   if(location.hash!=='#a-'+id)history.replaceState(null,'','#a-'+id);
   $('#close').onclick=closeSheet;
-  $('#aComm').onclick=()=>{closeSheet();$('#cArtist').value=id;$('#commission').scrollIntoView({behavior:'smooth'})};
+  $('#aComm').onclick=()=>{closeSheet();$('#cArtist').value=id;goTo('#commission')};
   $('#aShare').onclick=async()=>{const url=base+'#a-'+id;try{if(navigator.share)await navigator.share({title:a.name,url});else{await navigator.clipboard.writeText(url);toast('Link copied.')}}catch(e){}};
 }
 function checkout(w,kind){
@@ -195,14 +443,14 @@ function askForm(w){
 function makeQR(el,text,size){el.innerHTML='';try{new QRCode(el,{text,width:size,height:size,correctLevel:QRCode.CorrectLevel.M})}catch(e){el.textContent=''}}
 
 let dI=0,dTimer,dLoad;
-function openDisplay(){
+function openDisplay(){window.__lenis?.stop();
   $('#display').classList.add('open');document.body.style.overflow='hidden';
   const show=()=>{const L=W.filter(w=>w.status!=='sold');if(!L.length)return;const w=L[dI%L.length];$('#dImg').src=w.img;$('#dImg').alt=w.title;$('#dArtist').textContent=w.artist_name;$('#dTitle').textContent=w.title;$('#dMeta').textContent=[w.year,w.medium,w.size].filter(Boolean).join(' · ');$('#dPrice').textContent=usd(w.price);makeQR($('#dQr'),linkFor(w.id),190);
     const bar=$('#dBar');bar.style.transition='none';bar.style.width='0';requestAnimationFrame(()=>requestAnimationFrame(()=>{bar.style.transition='width 9s linear';bar.style.width='100%'}));dI++};
   show();clearInterval(dTimer);dTimer=setInterval(show,9000);clearInterval(dLoad);dLoad=setInterval(load,60000);
   if(location.hash!=='#display')history.replaceState(null,'','#display');
 }
-function closeDisplay(){clearInterval(dTimer);clearInterval(dLoad);$('#display').classList.remove('open');document.body.style.overflow='';history.replaceState(null,'',base+'#');renderC()}
+function closeDisplay(){window.__lenis?.start();clearInterval(dTimer);clearInterval(dLoad);$('#display').classList.remove('open');document.body.style.overflow='';history.replaceState(null,'',base+'#');renderC()}
 
 function route(){
   const h=location.hash.slice(1);
@@ -216,12 +464,11 @@ document.addEventListener('click',e=>{
   if(t.dataset.w)return openWork(t.dataset.w);
   if(t.dataset.ap)return openArtist(t.dataset.ap);
   if(t.dataset.f){filter=t.dataset.f;return renderC()}
-  if(t.dataset.fa){filter=t.dataset.fa;renderC();return $('#works').scrollIntoView({behavior:'smooth'})}
-  if(t.dataset.ca){$('#cArtist').value=t.dataset.ca;return $('#commission').scrollIntoView({behavior:'smooth'})}
+  if(t.dataset.fa){filter=t.dataset.fa;renderC();return goTo('#works')}
+  if(t.dataset.ca){$('#cArtist').value=t.dataset.ca;return goTo('#commission')}
 });
-$('#toDisplay').onclick=openDisplay;$('#dExit').onclick=closeDisplay;
-$('#browse').onclick=()=>$('#works').scrollIntoView({behavior:'smooth'});
-$('#goCommission').onclick=()=>$('#commission').scrollIntoView({behavior:'smooth'});
+document.querySelectorAll('#toDisplay,#toDisplay2,#toDisplay3').forEach(b=>b.onclick=e=>{e.preventDefault();openDisplay()});$('#dExit').onclick=closeDisplay;
+const goTo=sel=>{const el=$(sel);if(!el)return;if(window.__lenis)window.__lenis.scrollTo(el,{offset:-10});else el.scrollIntoView({behavior:'smooth'})};
 $('#sheet').onclick=e=>{if(e.target.id==='sheet')closeSheet()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#display').classList.contains('open'))closeDisplay();else if($('#sheet').classList.contains('open'))closeSheet()}});
 $('#cForm').onsubmit=async e=>{e.preventDefault();const a=artistOf($('#cArtist').value);$('#cErr').hidden=true;
@@ -231,6 +478,48 @@ window.addEventListener('hashchange',route);
 renderC();
 load().then(()=>{renderC();route()});
 }
+</script>
+<script>
+(()=>{
+  // size each hero line to fill the page width exactly
+  const fit=()=>document.querySelectorAll('.hero2 h1, .mark2').forEach(h=>{const sp=h.querySelector('.l span')||h.querySelector('span');if(!sp)return;h.style.fontSize='100px';const w=sp.getBoundingClientRect().width;const cs=getComputedStyle(h);const avail=h.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);if(w)h.style.fontSize=Math.min(100*avail/w*0.99,320)+'px'});
+  fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);
+})();
+(()=>{
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // split the statement into words (visible by default; dimmed only once motion runs)
+  const st=document.getElementById('stmt');
+  if(st&&!reduce&&window.gsap&&window.ScrollTrigger){st.innerHTML=st.textContent.split(/(\s+)/).map(w=>/\s/.test(w)?w:`<span class="w">${w}</span>`).join('')}
+  else document.querySelectorAll('.statement .w').forEach(w=>w.style.opacity=1);
+  if(reduce||!window.gsap||!window.ScrollTrigger)return;
+  gsap.registerPlugin(ScrollTrigger);
+  if(window.Lenis){
+    const lenis=new Lenis({anchors:{offset:-10},autoRaf:false});
+    window.__lenis=lenis;
+    lenis.on('scroll',ScrollTrigger.update);
+    gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+  }
+  // hero: lines rise in
+  gsap.from('.hero2 h1 .l span',{yPercent:110,duration:1.2,ease:'expo.out',stagger:.15,delay:.1});
+  gsap.from('.hero2 .eyebrow,.hero2 .foot',{opacity:0,y:20,duration:1,ease:'power3.out',delay:.5,stagger:.1});
+  gsap.from('#strip',{opacity:0,duration:1.4,delay:.35});
+  // statement words light up as you scroll
+  gsap.to('.statement .w',{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:'#stmt',start:'top 80%',end:'bottom 45%',scrub:true}});
+  gsap.from('.facts2 > div',{opacity:0,y:30,stagger:.08,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.facts2',start:'top 88%'}});
+  // featured image parallax
+  gsap.fromTo('#featImg',{yPercent:6,scale:.96},{yPercent:-6,scale:1,ease:'none',scrollTrigger:{trigger:'.feat',start:'top bottom',end:'bottom top',scrub:true}});
+  // fade-ups
+  gsap.utils.toArray('.rv:not(#featImg), .how2 > div, .visit details, .film video, .workshead h2, .chap .name').forEach(el=>{
+    gsap.from(el,{opacity:0,y:50,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 90%'}});
+  });
+  // footer wordmark slides in
+  gsap.from('.mark2 span',{xPercent:-12,ease:'none',scrollTrigger:{trigger:'.bigfoot',start:'top bottom',end:'bottom bottom',scrub:true}});
+  // works grid appears after it loads
+  window.addEventListener('aib:render',()=>{
+    gsap.from('#grid .work:not(.seen)',{opacity:0,y:40,duration:.9,ease:'power3.out',stagger:.04,onStart(){document.querySelectorAll('#grid .work').forEach(w=>w.classList.add('seen'))}});
+    ScrollTrigger.refresh();
+  });
+})();
 </script>
 </body>
 </html>
