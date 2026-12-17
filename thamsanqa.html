@@ -4,72 +4,77 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Thamsanqa Mfuphi · South African Collective</title>
-<meta name="description" content="Portraits made from blankets and prison cloth. Watch the film and commission Thamsanqa Mfuphi.">
+<meta name="description" content="Portraits sewn from blankets and prison cloth by Thamsanqa Mfuphi. Commission one at the American Black Film Festival, Los Angeles, May 2027.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0E0D0C">
+<meta name="theme-color" content="#0d0d0c">
 <meta property="og:title" content="Thamsanqa Mfuphi · South African Collective">
-<meta property="og:image" content="img/alp_p3_1.jpg">
+<meta property="og:description" content="Portraits sewn from blankets and prison cloth by Thamsanqa Mfuphi. Commission one at the American Black Film Festival, Los Angeles, May 2027.">
+<meta property="og:image" content="img/alp_p3_2.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Bodoni+Moda:ital,opsz,wght@1,6..96,400;1,6..96,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
+<style>
+/* Signature: his film opens the page, playing silently full screen, the colour of the blankets he works in. */
+.open{position:relative;height:100svh;min-height:620px;overflow:hidden;color:#fff;background:var(--ox)}
+.open video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.open::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#3a2326f8 0%,#3a2326a8 35%,#3a232610 70%)}
+.open .t{position:absolute;z-index:2;left:var(--gut);right:var(--gut);bottom:clamp(30px,6vh,70px);display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.open h1{font-size:clamp(70px,12vw,200px)}
+.open .t p{font-size:17px;margin-top:18px;opacity:.9}
+.who3{display:flex;gap:22px;font-weight:700;font-size:15px;margin-bottom:18px}
+.who3 a{opacity:.6}.who3 a[aria-current]{opacity:1}
+
+.saying{background:var(--ox);color:#fff;padding:clamp(90px,11vw,170px) var(--gut) clamp(70px,8vw,120px);text-align:center}
+.saying .zu{font-size:clamp(52px,8.6vw,144px)}
+.saying .en{margin:28px auto 0;font-size:clamp(20px,1.8vw,26px);max-width:34ch;color:#e6d2c9}
+
+.story{background:var(--ox);color:#fff;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(30px,5vw,80px);padding:0 var(--gut) clamp(90px,10vw,150px);align-items:end}
+.story img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:40% 50%}
+.story .b{font-size:clamp(20px,1.8vw,26px);line-height:1.5}
+.story .b p+p{margin-top:1em}
+.story .hl{font-family:var(--head);font-size:clamp(60px,6vw,100px);line-height:.9;color:#f2b8a6;margin-bottom:30px}
+.story dl{margin-top:40px;border-top:1px solid #ffffff40;font-size:16px}
+.story dl div{display:grid;grid-template-columns:140px 1fr;gap:20px;padding:12px 0;border-bottom:1px solid #ffffff40}
+.story dt{opacity:.7}
+
+.pair{display:grid;grid-template-columns:1fr 1fr}
+.pair img{width:100%;height:100%;aspect-ratio:16/10;object-fit:cover}
+
+.comm{background:var(--ink);color:#fff;padding:clamp(80px,9vw,140px) var(--gut);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:30px;align-items:end}
+.comm h2{font-size:clamp(50px,6.6vw,108px)}
+.comm p{font-size:18px;max-width:36ch;margin-bottom:26px}
+@media (max-width:820px){.story,.comm{grid-template-columns:1fr}.pair{grid-template-columns:1fr}.open h1{font-size:16vw}}
+</style>
 </head>
-<body data-page="tha">
-<header class="hd">
-  <a class="logo" href="index.html"><span class="dot"></span><span class="an">SA Collective</span></a>
-  <a class="wa" href="https://wa.me/27788701417" target="_blank" rel="noopener">WhatsApp</a>
-  <nav aria-label="Main"><a href="works.html">The wall</a><a href="alpheus.html">Alpheus</a><a href="mncedi.html">Mncedi</a><a href="thamsanqa.html" aria-current=page>Thamsanqa</a><a href="commission.html">Commission</a><a href="visit.html">Visit</a></nav>
-  <span class="when">ABFF · LA · 20–23 May 2027</span>
-</header>
+<body>
+<header class="hd"><a class="mark" href="index.html">South African Collective</a><nav aria-label="Main"><a href="works.html">Works</a><a href="alpheus.html" aria-current="page">Artists</a><a href="film.html">Film</a><a href="commission.html">Commission</a><a href="visit.html">Visit</a></nav><button class="menu" aria-haspopup="dialog">Menu</button></header>
 <main id="main">
-<section class="tHero" style="background-image:url(img/tha_studio.jpg)">
-  <a class="play" href="#film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>Play the film</a>
-  <span class="mono up" style="font-size:12px">Room 03 · Cloth · born 1998, Estcourt</span>
-  <h1 class="an">Thamsanqa<br>Mfuphi</h1>
+<section class="open">
+  <img src="img/tha_hat.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><video style="opacity:0;transition:opacity 1s" src="film.mp4" poster="img/tha_hat.jpg" muted loop autoplay playsinline preload="metadata"></video>
+  <div class="t"><div><nav class="who3" aria-label="Artists"><a href="alpheus.html">Alpheus</a><a href="mncedi.html">Mncedi</a><a href="thamsanqa.html" aria-current="page">Thamsanqa</a></nav>
+    <h1 class="big">Thamsanqa<br>Mfuphi</h1><p>Cloth · Born 1998, Estcourt · August House, Johannesburg</p></div>
+    <a class="act" href="film.html">Watch the film with sound</a></div>
 </section>
-<section class="inkunzi stitch">
-  <h2 class="an" data-rv>Inkunzi Isematholeni</h2>
-  <p class="tr is"><em>The bull is in the calf. The leaders of tomorrow are the children of today.</em></p>
-  <div class="cols"><p>Thamsanqa was orphaned young and survived years of abuse. He makes portraits from what remains: recycled blankets, prison clothing and objects once carried by others.</p>
-    <p>Materials of hardship become faces full of dignity. He works at August House in Johannesburg; the series takes its name from the Zulu saying.</p></div>
+<section class="saying"><p class="zu feel">Inkunzi Isematholeni.</p><p class="en">“The bull is in the calf.” A Zulu saying: the leaders of tomorrow are the children of today. It is also the name of his series.</p></section>
+<section class="story">
+  <img src="img/tha_artist.jpg" alt="Thamsanqa Mfuphi">
+  <div><p class="hl">Faces made from what was left behind.</p>
+    <div class="b"><p>Thamsanqa lost his parents young and lived through years of abuse. Now he makes portraits from recycled blankets, prison clothing and objects once carried by other people.</p><p>The materials of hardship become faces full of dignity.</p></div>
+    <dl><div><dt>Made from</dt><dd>Recycled blankets, prison cloth, found objects</dd></div><div><dt>Available</dt><dd>By commission only. Each portrait is made for you.</dd></div></dl></div>
 </section>
-<section class="film" id="film">
-  <div class="strip" aria-label="Stills from the film"><img src="img/tha_artist.jpg" alt="Thamsanqa Mfuphi"><img src="img/tha_procession.jpg" alt=""><img src="img/tha_window.jpg" alt=""><img src="img/tha_hat.jpg" alt=""><img src="img/tha_portraits.jpg" alt=""></div>
-  <div class="px"><video src="film.mp4" poster="img/film_poster.jpg" controls preload="none" playsinline></video></div>
-  <p class="cap mono up" style="font-size:11px">Inkunzi Isematholeni · a short film about the series</p>
-</section>
-<section class="tcomm">
-  <div class="card2"><span class="eyebrow" style="color:var(--ox)">By commission only</span><h2 class="an">Who should be remembered in cloth?</h2>
-    <p>A parent, a teacher, a younger you. Send a photograph and a few lines. Thamsanqa answers with a sketch, the fabrics he would use, and a price; Allana confirms the timing with him.</p>
-    <div><a class="btn ink" href="commission.html?artist=tha">Commission Thamsanqa</a></div></div>
-  <figure><img src="img/tha_hat.jpg" alt="A portrait by Thamsanqa Mfuphi"></figure>
-</section>
+<div class="pair"><img src="img/tha_studio.jpg" alt="Thamsanqa at work in his studio"><img src="img/tha_procession.jpg" alt="A procession of figures in blanket and cloth"></div>
+<section class="comm"><h2 class="big">Who should be remembered in cloth?</h2>
+  <div><p>A parent, a teacher, a younger you. Send a photograph and a few lines. Thamsanqa answers with a sketch, the fabrics he would use, and a price.</p><a class="act" href="commission.html?artist=tha">Commission a portrait</a></div></section>
 </main>
-<footer class="ft">
-  <div class="brand"><span style="display:flex;align-items:center;gap:12px"><span class="dot" style="width:15px;height:15px"></span><span class="an">SA Collective</span></span>
-    <p class="is"><em>A red dot on the wall means a work has found its home.</em></p></div>
-  <div class="col"><span>Rooms</span><a href="alpheus.html">Alpheus Ngoepe</a><a href="mncedi.html">Mncedi Madolo</a><a href="thamsanqa.html">Thamsanqa Mfuphi</a></div>
-  <div class="col"><span>Buy</span><a href="works.html">The wall</a><a href="commission.html">Commission</a><a href="visit.html">Questions</a></div>
-  <div class="col"><span>Talk to Allana</span><a href="https://wa.me/27788701417" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:Allana@cur8africa.art">Email</a></div>
-  <div class="base"><span>Curated by Allana Foster-Finley · Cur8Africa · with the Art in Black Foundation</span><span><a href="#display" data-display>Display screen</a><a href="manage.html">Manager</a></span></div>
-</footer>
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Artwork"></div>
-<div class="display" id="display" aria-label="Display screen">
-  <div class="art spot"><img id="dImg" alt="" class="hang"></div>
-  <div class="info">
-    <span class="who" id="dArtist"></span>
-    <h2 class="is" id="dTitle"></h2>
-    <p class="meta" id="dMeta"></p>
-    <span class="an" id="dPrice"></span>
-    <div class="tag"><div class="qr" id="dQr"></div><span><b>Scan to buy</b>hold it, or ask Allana</span></div>
-  </div>
-  <div class="foot"><span id="dSold"></span><span id="dNo"></span><span class="prog" id="dBar"></span></div>
-  <button class="exit" id="dExit">Exit display</button>
-</div>
-<div class="toast" id="toast" role="status"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/ScrollTrigger.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<footer class="ft"><p class="line">Collect the work. Know the artist.</p>
+<div class="cols"><div><p>Curated by Allana Foster-Finley of Cur8Africa, with the Art in Black Foundation.</p><p>American Black Film Festival, Los Angeles, 20–23 May 2027.</p></div>
+<div><p><a href="https://wa.me/27788701417" target="_blank" rel="noopener">WhatsApp Allana</a></p><p><a href="mailto:Allana@cur8africa.art">Allana@cur8africa.art</a></p></div>
+<div><p><a href="display.html">Display screen</a></p><p><a href="manage.html">Manager</a></p></div></div></footer>
 <script src="assets/app.js"></script>
+<script>
+(()=>{const v=document.querySelector('.open video');if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.remove();return}
+v.addEventListener('timeupdate',()=>{if(v.currentTime>40)v.style.opacity=1});const go=()=>{v.currentTime=42;v.play().catch(()=>{})};v.readyState>0?go():v.addEventListener('loadedmetadata',go)})();
+</script>
 </body>
 </html>

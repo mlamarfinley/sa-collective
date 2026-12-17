@@ -4,72 +4,99 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mncedi Madolo · South African Collective</title>
-<meta name="description" content="Twelve collages by Mncedi Madolo. Ask the price, hold one, or commission your own.">
+<meta name="description" content="Twelve collages by Mncedi Madolo at the American Black Film Festival, Los Angeles, May 2027. Ask the price of any one.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0E0D0C">
+<meta name="theme-color" content="#0d0d0c">
 <meta property="og:title" content="Mncedi Madolo · South African Collective">
-<meta property="og:image" content="img/alp_p3_1.jpg">
+<meta property="og:description" content="Twelve collages by Mncedi Madolo at the American Black Film Festival, Los Angeles, May 2027. Ask the price of any one.">
+<meta property="og:image" content="img/alp_p3_2.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Bodoni+Moda:ital,opsz,wght@1,6..96,400;1,6..96,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
+<style>
+/* Signature: a street wall of faces. All twelve collages pasted edge to edge, with his name run across them like a headline. */
+.open{position:relative;background:var(--ink);overflow:hidden}
+.paste{display:grid;grid-template-columns:repeat(6,1fr);gap:0}
+.open::before{content:"";position:absolute;inset:0 0 auto;height:130px;background:linear-gradient(#0d0d0cd0,#0d0d0c00);z-index:1;pointer-events:none}
+.paste{padding-bottom:clamp(150px,17vw,280px)}
+.paste img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:saturate(1.05)}
+.open .band{position:absolute;left:0;right:0;bottom:0;background:var(--news);padding:clamp(14px,2vw,26px) var(--gut);box-shadow:0 20px 50px -10px #0008}
+.open h1{font-size:clamp(60px,11vw,190px);line-height:.82}
+.open .band p{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-weight:700;font-size:15px;margin-top:14px;border-top:3px solid var(--ink);padding-top:10px}
+.who3{display:flex;gap:22px;font-weight:700;font-size:15px;margin-bottom:10px}
+.who3 a{opacity:.5}.who3 a[aria-current]{opacity:1}
+
+.front{background:var(--news);padding:clamp(70px,8vw,120px) var(--gut)}
+.front .cols{display:grid;grid-template-columns:1.2fr 1fr 1fr;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink)}
+.front .cols>*{padding:22px 24px 30px;border-left:1px solid var(--ink)}
+.front .cols>*:first-child{padding-left:0;border-left:0}.front .cols>*:last-child{padding-right:0}
+.front figure img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%}
+.front figcaption{font-size:13px;margin-top:8px}
+.front .lead{font-family:var(--it);font-style:italic;font-size:clamp(26px,2.4vw,36px);line-height:1.15}
+.front p{font-size:17px;line-height:1.6}
+.front p+p{margin-top:.9em}
+.front .hl{font-family:var(--head);font-size:clamp(56px,5.4vw,88px);line-height:.9;color:var(--red)}
+
+.quote{background:var(--ink);color:#fff;padding:clamp(90px,11vw,170px) var(--gut)}
+.quote p{font-size:clamp(38px,5vw,84px);max-width:19ch}
+.quote span{display:block;margin-top:26px;font-size:16px;color:#bdb7ad}
+
+.twelve{background:var(--news);padding:clamp(80px,9vw,130px) var(--gut)}
+.twelve .hdr{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:50px}
+.twelve h2{font-size:clamp(50px,6.4vw,104px)}
+.twelve .hdr p{max-width:34ch;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(24px,3vw,46px) clamp(18px,2vw,30px)}
+.grid img{width:100%;aspect-ratio:3/4;object-fit:cover;box-shadow:0 24px 36px -22px #000b}
+.grid .cap{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px}
+.grid .cap i{font-size:19px}
+.grid .cap b{font-size:14px}
+.grid a:hover b{color:var(--red)}
+.paste a{display:block}
+.comm{background:var(--yel);padding:clamp(80px,9vw,140px) var(--gut);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:30px;align-items:end}
+.comm h2{font-size:clamp(50px,6.4vw,104px)}
+.comm p{font-size:18px;max-width:36ch;margin-bottom:26px}
+@media (max-width:820px){
+  .paste{grid-template-columns:repeat(3,1fr)}
+  .front .cols{grid-template-columns:1fr}
+  .front .cols>*{padding:20px 0;border-left:0;border-top:1px solid var(--ink)}
+  .front .cols>*:first-child{border-top:0}
+  .grid{grid-template-columns:1fr 1fr}
+  .comm{grid-template-columns:1fr}
+}
+</style>
 </head>
-<body data-page="mnc">
-<header class="hd">
-  <a class="logo" href="index.html"><span class="dot"></span><span class="an">SA Collective</span></a>
-  <a class="wa" href="https://wa.me/27788701417" target="_blank" rel="noopener">WhatsApp</a>
-  <nav aria-label="Main"><a href="works.html">The wall</a><a href="alpheus.html">Alpheus</a><a href="mncedi.html" aria-current=page>Mncedi</a><a href="thamsanqa.html">Thamsanqa</a><a href="commission.html">Commission</a><a href="visit.html">Visit</a></nav>
-  <span class="when">ABFF · LA · 20–23 May 2027</span>
-</header>
+<body>
+<header class="hd"><a class="mark" href="index.html">South African Collective</a><nav aria-label="Main"><a href="works.html">Works</a><a href="alpheus.html" aria-current="page">Artists</a><a href="film.html">Film</a><a href="commission.html">Commission</a><a href="visit.html">Visit</a></nav><button class="menu" aria-haspopup="dialog">Menu</button></header>
 <main id="main">
-<section class="mHead grain">
-  <div class="mast"><span>Room 02 · Collage</span><span>Johannesburg edition · Los Angeles, May 2027</span><span><span data-count="mnc">12</span> works · price on request</span></div>
-  <h1 class="ransom"><b class="w"><span aria-hidden="true" style="font-family:Anton,sans-serif;background:#F2C230;color:#0E0D0C;transform:rotate(3deg)">M</span><span aria-hidden="true" style="font-family:"Instrument Serif",serif;font-style:italic;background:#0E0D0C;color:#F3EEE4;transform:rotate(-3deg)">N</span><span aria-hidden="true" style="font-family:Archivo,sans-serif;font-weight:800;background:#1F3FBF;color:#F3EEE4;transform:rotate(4deg)">C</span><span aria-hidden="true" style="font-family:"IBM Plex Mono",monospace;font-weight:600;background:#F2A0B8;color:#0E0D0C;transform:rotate(-6deg)">E</span><span aria-hidden="true" style="font-family:Anton,sans-serif;background:#E8432B;color:#0E0D0C;transform:rotate(-4deg)">D</span><span aria-hidden="true" style="font-family:"Instrument Serif",serif;font-style:italic;background:#F3EEE4;color:#0E0D0C;transform:rotate(-4deg)">I</span></b><b class="w"><span aria-hidden="true" style="font-family:"IBM Plex Mono",monospace;font-weight:600;background:#0E0D0C;color:#F3EEE4;transform:rotate(3deg)">M</span><span aria-hidden="true" style="font-family:Anton,sans-serif;background:#1F3FBF;color:#F3EEE4;transform:rotate(-6deg)">A</span><span aria-hidden="true" style="font-family:"Instrument Serif",serif;font-style:italic;background:#F2A0B8;color:#0E0D0C;transform:rotate(-2deg)">D</span><span aria-hidden="true" style="font-family:Archivo,sans-serif;font-weight:800;background:#E8432B;color:#0E0D0C;transform:rotate(-6deg)">O</span><span aria-hidden="true" style="font-family:"IBM Plex Mono",monospace;font-weight:600;background:#F3EEE4;color:#0E0D0C;transform:rotate(-4deg)">L</span><span aria-hidden="true" style="font-family:Anton,sans-serif;background:#F2C230;color:#0E0D0C;transform:rotate(4deg)">O</span></b><span class="sr">Mncedi Madolo</span></h1>
-  <div class="grid">
-    <figure><span class="tape"></span><span class="tape"></span><img src="img/mnc_p1_0.jpg" alt="Mncedi Madolo in his studio"><figcaption>Mncedi Madolo · born 1988</figcaption></figure>
-    <div class="cols"><p>Johannesburg. Mncedi’s collages move between African spirituality, city life and decolonial thought.</p>
-      <p>Fragmented images, archive photographs and found paper build works that feel historical and speculative at once, asking how African identities are kept, erased and reimagined in the city.</p>
-      <p>In Miami last May he was the collective’s top seller: six works collected in three days.</p>
-      <p><b>Each collage is priced in conversation.</b> Ask about any piece and Allana replies, usually within the hour during the show.</p></div>
-  </div>
+<section class="open">
+  <div class="paste" id="paste"></div>
+  <div class="band"><nav class="who3" aria-label="Artists"><a href="alpheus.html">Alpheus</a><a href="mncedi.html" aria-current="page">Mncedi</a><a href="thamsanqa.html">Thamsanqa</a></nav>
+    <h1 class="big">Mncedi Madolo</h1><p><span>Collage and mixed media</span><span>Born 1988, Johannesburg</span><span>Twelve works in Los Angeles</span></p></div>
 </section>
-<section class="quote"><p class="is" data-rv><em>“Darkness, not as absence but as a generative space of memory.”</em></p></section>
-<section class="twelve tornt grain" style="margin-top:-12px">
-  <div class="sechead" style="margin-bottom:56px"><h2 class="an">The twelve</h2><span class="eyebrow">Tap one to ask the price or hold it</span></div>
-  <div class="pins" id="twelve" data-fill><p class="loading">Pinning the collages…</p></div>
-</section>
-<section class="cband" style="background:var(--pink);color:var(--ink)">
-  <div class="txt"><span class="eyebrow">Commission</span><h2 class="an">Your city, your archive, cut into a portrait</h2>
-    <p>Send Mncedi the photographs and papers that hold your story. He builds a collage from them.</p>
-    <div><a class="btn ink" href="commission.html?artist=mnc">Commission Mncedi</a></div></div>
-  <div class="aside"><div class="share"><div class="qr" data-qr="mncedi.html"></div><div><span class="an" style="font-size:30px;display:block">Mncedi<br>Madolo</span><span class="mono up" style="font-size:10px;color:var(--m1)">Scan to open this room</span></div></div></div>
-</section>
+<section class="front"><div class="cols">
+  <figure><img src="img/mnc_p1_0.jpg" alt="Mncedi Madolo in his studio"><figcaption>Mncedi Madolo in his Johannesburg studio.</figcaption></figure>
+  <div><p class="lead">His collages move between African spirituality, city life and decolonial thought.</p>
+    <p style="margin-top:1em">Fragmented images, archive photographs and the city’s own newspapers build pictures that feel historical and speculative at once. They ask how African identities are kept, erased and reimagined in the city.</p></div>
+  <div><p class="hl">Six sold in three days.</p><p style="margin-top:14px">In Miami last May, Mncedi was the collective’s top seller.</p>
+    <p><b>Each collage is priced in conversation.</b> Ask about any one and Allana, the curator, replies, usually within the hour during the show.</p></div>
+</div></section>
+<section class="quote"><p class="feel">“Darkness, not as absence but as a generative space of memory.”</p><span>Mncedi Madolo</span></section>
+<section class="twelve"><div class="hdr"><h2 class="big">The twelve.</h2><p>Mncedi prices each collage in conversation. Tap one to ask, and Allana replies by email.</p></div><div class="grid" id="grid"></div></section>
+<section class="comm"><h2 class="big">Your city, your archive, cut into a portrait.</h2>
+  <div><p>Send Mncedi the photographs and papers that hold your family’s story. He builds a collage from them.</p><a class="act ink" href="commission.html?artist=mnc">Write to Mncedi</a></div></section>
 </main>
-<footer class="ft">
-  <div class="brand"><span style="display:flex;align-items:center;gap:12px"><span class="dot" style="width:15px;height:15px"></span><span class="an">SA Collective</span></span>
-    <p class="is"><em>A red dot on the wall means a work has found its home.</em></p></div>
-  <div class="col"><span>Rooms</span><a href="alpheus.html">Alpheus Ngoepe</a><a href="mncedi.html">Mncedi Madolo</a><a href="thamsanqa.html">Thamsanqa Mfuphi</a></div>
-  <div class="col"><span>Buy</span><a href="works.html">The wall</a><a href="commission.html">Commission</a><a href="visit.html">Questions</a></div>
-  <div class="col"><span>Talk to Allana</span><a href="https://wa.me/27788701417" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:Allana@cur8africa.art">Email</a></div>
-  <div class="base"><span>Curated by Allana Foster-Finley · Cur8Africa · with the Art in Black Foundation</span><span><a href="#display" data-display>Display screen</a><a href="manage.html">Manager</a></span></div>
-</footer>
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Artwork"></div>
-<div class="display" id="display" aria-label="Display screen">
-  <div class="art spot"><img id="dImg" alt="" class="hang"></div>
-  <div class="info">
-    <span class="who" id="dArtist"></span>
-    <h2 class="is" id="dTitle"></h2>
-    <p class="meta" id="dMeta"></p>
-    <span class="an" id="dPrice"></span>
-    <div class="tag"><div class="qr" id="dQr"></div><span><b>Scan to buy</b>hold it, or ask Allana</span></div>
-  </div>
-  <div class="foot"><span id="dSold"></span><span id="dNo"></span><span class="prog" id="dBar"></span></div>
-  <button class="exit" id="dExit">Exit display</button>
-</div>
-<div class="toast" id="toast" role="status"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/ScrollTrigger.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<footer class="ft"><p class="line">Collect the work. Know the artist.</p>
+<div class="cols"><div><p>Curated by Allana Foster-Finley of Cur8Africa, with the Art in Black Foundation.</p><p>American Black Film Festival, Los Angeles, 20–23 May 2027.</p></div>
+<div><p><a href="https://wa.me/27788701417" target="_blank" rel="noopener">WhatsApp Allana</a></p><p><a href="mailto:Allana@cur8africa.art">Allana@cur8africa.art</a></p></div>
+<div><p><a href="display.html">Display screen</a></p><p><a href="manage.html">Manager</a></p></div></div></footer>
 <script src="assets/app.js"></script>
+<script>
+(async()=>{const {works,esc}=AIB;let W;try{W=await works()}catch(e){grid.innerHTML='<p>The collages couldn’t load. Refresh the page to try again.</p>';return}
+  const M=W.filter(w=>w.artist==='mnc');
+  paste.innerHTML=M.map(w=>`<a href="work.html?id=${esc(w.id)}" tabindex="-1"><img src="${esc(w.img)}" alt=""></a>`).join('');
+  grid.innerHTML=M.map(w=>`<a href="work.html?id=${esc(w.id)}"><img src="${esc(w.img)}" alt="${esc(w.title)}, a collage by Mncedi Madolo" loading="lazy"><span class="cap"><i>${esc(w.title)}</i><b>${w.status==='sold'?'<span class="dot"></span>Sold':w.status==='available'?'Ask the price':'<span class="ring"></span>On hold'}</b></span></a>`).join('');
+})();
+</script>
 </body>
 </html>

@@ -4,71 +4,74 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Commission a work · South African Collective</title>
-<meta name="description" content="Commission a painting, collage or cloth portrait from the South African Collective.">
+<meta name="description" content="Write to Alpheus Ngoepe, Mncedi Madolo or Thamsanqa Mfuphi and have a work made for you.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0E0D0C">
+<meta name="theme-color" content="#0d0d0c">
 <meta property="og:title" content="Commission a work · South African Collective">
-<meta property="og:image" content="img/alp_p3_1.jpg">
+<meta property="og:description" content="Write to Alpheus Ngoepe, Mncedi Madolo or Thamsanqa Mfuphi and have a work made for you.">
+<meta property="og:image" content="img/alp_p3_2.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Bodoni+Moda:ital,opsz,wght@1,6..96,400;1,6..96,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
+<style>
+/* Signature: a letter to the artist. You fill in the blanks; the picture beside it changes to the artist you are writing to. */
+body{background:var(--news)}
+.wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:100svh}
+.pic{position:sticky;top:0;height:100svh;overflow:hidden;color:#fff}
+.pic img{width:100%;height:100%;object-fit:cover}
+.pic::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0d0d0ce0,#0d0d0c00 55%),linear-gradient(#0d0d0cb0,#0d0d0c00 120px)}
+.pic .t{position:absolute;z-index:2;left:var(--gut);right:var(--gut);bottom:40px}
+.pic h1{font-size:clamp(48px,5.6vw,92px)}
+.pic p{margin-top:14px;font-size:17px;max-width:34ch}
+.hd nav{color:var(--ink)}
+.letter .ok{font-size:22px;letter-spacing:0}
+.letter{padding:130px var(--gut) clamp(70px,8vw,120px) clamp(30px,5vw,90px);font-size:clamp(26px,2.6vw,40px);line-height:1.7;letter-spacing:-.02em;font-weight:500}
+.letter p+p{margin-top:.6em}
+.letter select,.letter input,.letter textarea{font:inherit;color:var(--red);background:transparent;border:0;border-bottom:3px solid var(--ink);border-radius:0;padding:0 4px;-webkit-appearance:none;appearance:none;outline:0}
+.letter select{padding-right:30px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%230d0d0c' stroke-width='2'/%3E%3C/svg%3E") right 6px center no-repeat}
+.letter input:focus,.letter select:focus{border-bottom-color:var(--red)}
+.letter input::placeholder{color:#a59f94}
+.letter .small{font-size:16px;letter-spacing:0;font-weight:400;line-height:1.5;margin-top:1.4em}
+.letter textarea{width:100%;font-size:19px;line-height:1.6;border:2px solid var(--ink);padding:14px;margin-top:8px;resize:vertical;letter-spacing:0;font-weight:400;color:var(--ink)}
+.send{margin-top:40px;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.send p{font-size:15px;max-width:36ch;line-height:1.5;letter-spacing:0;font-weight:400}
+@media (max-width:860px){.hd nav{color:#fff}.wrap{grid-template-columns:1fr}.pic{position:relative;height:62svh}.letter{padding:50px var(--gut);font-size:24px;line-height:1.85}}
+</style>
 </head>
-<body data-page="commission">
-<header class="hd">
-  <a class="logo" href="index.html"><span class="dot"></span><span class="an">SA Collective</span></a>
-  <a class="wa" href="https://wa.me/27788701417" target="_blank" rel="noopener">WhatsApp</a>
-  <nav aria-label="Main"><a href="works.html">The wall</a><a href="alpheus.html">Alpheus</a><a href="mncedi.html">Mncedi</a><a href="thamsanqa.html">Thamsanqa</a><a href="commission.html" aria-current=page>Commission</a><a href="visit.html">Visit</a></nav>
-  <span class="when">ABFF · LA · 20–23 May 2027</span>
-</header>
+<body>
+<header class="hd"><a class="mark" href="index.html">South African Collective</a><nav aria-label="Main"><a href="works.html">Works</a><a href="alpheus.html">Artists</a><a href="film.html">Film</a><a href="commission.html" aria-current="page">Commission</a><a href="visit.html">Visit</a></nav><button class="menu" aria-haspopup="dialog">Menu</button></header>
 <main id="main">
-<section class="cHead grain"><span class="eyebrow muted">Commission</span>
-  <h1 class="an">The one that<br><span>isn’t made yet</span></h1>
-  <p>Tell us the size, the feeling and the budget. The artist answers with a sketch, a price and a date. Nothing is charged until you say yes.</p></section>
-<form class="cForm grain" id="cForm">
-  <fieldset class="step"><legend><span class="an">01</span><span class="mono">Choose an artist</span></legend>
-    <div class="tiles"><label class="tile"><input type="radio" name="cArtist" value="alp" required><span class="ph" style="background-image:url(img/alp_p3_2.jpg);background-position:center"></span><span class="nm"><span class="an">Alpheus</span><span class="mono up" style="font-size:11px">Paint · to any size</span></span></label><label class="tile"><input type="radio" name="cArtist" value="mnc" required><span class="ph" style="background-image:url(img/mnc_p9_0.jpg);background-position:center"></span><span class="nm"><span class="an">Mncedi</span><span class="mono up" style="font-size:11px">Collage · from your archive</span></span></label><label class="tile"><input type="radio" name="cArtist" value="tha" required><span class="ph" style="background-image:url(img/tha_hat.jpg);background-position:center 30%"></span><span class="nm"><span class="an">Thamsanqa</span><span class="mono up" style="font-size:11px">Cloth · portraits</span></span></label></div></fieldset>
-  <fieldset class="step"><legend><span class="an">02</span><span class="mono">The work</span></legend>
-    <div class="fields">
-      <label class="fld"><span>Size</span><select id="cSize"><option>Small, under 60 cm</option><option>Medium, 60 to 120 cm</option><option>Large, over 120 cm</option></select></label>
-      <label class="fld"><span>Budget</span><select id="cBudget"><option>$1,500 to $2,000</option><option>$2,000 to $3,500</option><option>Over $3,500</option></select></label>
-      <label class="fld wide"><span>What should it hold?</span><textarea id="cNote" rows="4" placeholder="A person, a place, a feeling, the colours of a room…"></textarea></label>
-    </div></fieldset>
-  <fieldset class="step"><legend><span class="an">03</span><span class="mono">You</span></legend>
-    <div class="fields"><label class="fld"><span>Your name</span><input id="cName" required autocomplete="name"></label><label class="fld"><span>Email</span><input id="cEmail" type="email" required autocomplete="email"></label></div></fieldset>
-  <div style="display:flex;flex-direction:column;gap:14px;max-width:720px">
-    <button type="submit" class="btn ink" style="padding:24px;font-size:16px"><span class="dot"></span>Send to the artist</button>
-    <p style="margin:0;color:var(--m3)">Allana replies by email. If you say yes, she sends a secure payment link.</p>
-    <div class="ok" id="cDone" hidden><h3>Sent to the artist</h3><p>Allana will reply by email within a day.</p></div>
-    <p class="bad" id="cErr" hidden></p>
-  </div>
-</form>
-</main>
-<footer class="ft">
-  <div class="brand"><span style="display:flex;align-items:center;gap:12px"><span class="dot" style="width:15px;height:15px"></span><span class="an">SA Collective</span></span>
-    <p class="is"><em>A red dot on the wall means a work has found its home.</em></p></div>
-  <div class="col"><span>Rooms</span><a href="alpheus.html">Alpheus Ngoepe</a><a href="mncedi.html">Mncedi Madolo</a><a href="thamsanqa.html">Thamsanqa Mfuphi</a></div>
-  <div class="col"><span>Buy</span><a href="works.html">The wall</a><a href="commission.html">Commission</a><a href="visit.html">Questions</a></div>
-  <div class="col"><span>Talk to Allana</span><a href="https://wa.me/27788701417" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:Allana@cur8africa.art">Email</a></div>
-  <div class="base"><span>Curated by Allana Foster-Finley · Cur8Africa · with the Art in Black Foundation</span><span><a href="#display" data-display>Display screen</a><a href="manage.html">Manager</a></span></div>
-</footer>
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Artwork"></div>
-<div class="display" id="display" aria-label="Display screen">
-  <div class="art spot"><img id="dImg" alt="" class="hang"></div>
-  <div class="info">
-    <span class="who" id="dArtist"></span>
-    <h2 class="is" id="dTitle"></h2>
-    <p class="meta" id="dMeta"></p>
-    <span class="an" id="dPrice"></span>
-    <div class="tag"><div class="qr" id="dQr"></div><span><b>Scan to buy</b>hold it, or ask Allana</span></div>
-  </div>
-  <div class="foot"><span id="dSold"></span><span id="dNo"></span><span class="prog" id="dBar"></span></div>
-  <button class="exit" id="dExit">Exit display</button>
+<div class="wrap">
+  <aside class="pic"><img id="pic" src="img/alp_p3_1.jpg" alt=""><div class="t"><h1 class="big">Have one made for you.</h1><p>Write to the artist. They answer with a sketch, a price and a date. Nothing is charged until you say yes.</p></div></aside>
+  <form class="letter" id="letter">
+    <p>Dear <select name="artist" aria-label="Artist"><option value="alp">Alpheus</option><option value="mnc">Mncedi</option><option value="tha">Thamsanqa</option></select>,</p>
+    <p>I would love a <span id="kind">painting</span> about <input name="about" required style="width:min(100%,11em)" placeholder="my grandmother’s kitchen" aria-label="What it should hold">. It should be <select name="size" aria-label="Size"><option>under 60 cm</option><option selected>60 to 120 cm</option><option>over 120 cm</option></select> wide, and I would like to spend <select name="budget" aria-label="Budget"><option>$1,500 to $2,000</option><option>$2,000 to $3,500</option><option>over $3,500</option></select>.</p>
+    <p class="small">Anything else they should know? The room, the colours, a photograph you can send later.</p>
+    <textarea name="more" rows="3" aria-label="Anything else"></textarea>
+    <p>Yours, <input name="who" required autocomplete="name" placeholder="your name" aria-label="Your name" style="width:7.5em">,<br>at <input name="email" type="email" required autocomplete="email" placeholder="you@email.com" aria-label="Email" style="width:10em"></p>
+    <div class="send"><button class="act" type="submit">Send the letter</button><p>Allana, the curator, replies by email within a day. If you say yes, she sends a secure payment link.</p></div>
+    <p class="bad" id="err" hidden></p>
+  </form>
 </div>
-<div class="toast" id="toast" role="status"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/ScrollTrigger.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</main>
+<footer class="ft"><p class="line">Collect the work. Know the artist.</p>
+<div class="cols"><div><p>Curated by Allana Foster-Finley of Cur8Africa, with the Art in Black Foundation.</p><p>American Black Film Festival, Los Angeles, 20–23 May 2027.</p></div>
+<div><p><a href="https://wa.me/27788701417" target="_blank" rel="noopener">WhatsApp Allana</a></p><p><a href="mailto:Allana@cur8africa.art">Allana@cur8africa.art</a></p></div>
+<div><p><a href="display.html">Display screen</a></p><p><a href="manage.html">Manager</a></p></div></div></footer>
 <script src="assets/app.js"></script>
+<script>
+(()=>{const {api,ARTIST}=AIB;const f=document.getElementById('letter');
+const LOOK={alp:['img/alp_p3_1.jpg','painting','my grandmother’s kitchen'],mnc:['img/mnc_p8_0.jpg','collage','the street I grew up on'],tha:['img/tha_hat.jpg','portrait','my father, who taught me to read']};
+const pick=()=>{const [img,word,ph]=LOOK[f.artist.value];document.getElementById('pic').src=img;document.getElementById('kind').textContent=word;f.about.placeholder=ph};
+const want=new URLSearchParams(location.search).get('artist');if(LOOK[want])f.artist.value=want;
+f.artist.addEventListener('change',pick);pick();
+f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('[type=submit]');b.disabled=true;err.hidden=true;
+  const note=[f.about.value.trim()?`About: ${f.about.value.trim()}`:'',f.more.value.trim()].filter(Boolean).join('. ');
+  try{await api({action:'ask',kind:'commission',name:f.who.value.trim(),email:f.email.value.trim(),about:ARTIST[f.artist.value],body:`${document.getElementById('kind').textContent}, ${f.size.value} wide, ${f.budget.value}. ${note}`});
+    f.innerHTML=`<p class="ok"><b>Your letter is on its way.</b>Allana will read it to ${f.artist.options[f.artist.selectedIndex].text} and reply by email within a day. Nothing is charged until you say yes.</p>`}
+  catch(x){err.textContent=x.message;err.hidden=false;b.disabled=false}};
+})();
+</script>
 </body>
 </html>

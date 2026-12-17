@@ -1,20 +1,23 @@
-/* Manager dashboard · v2 look (layout and logic unchanged) */
-:root{color-scheme:light;--bg:#F3EEE4;--ink:#0E0D0C;--mute:#6B655D;--rule:#D8D0C2;--soft:#E9E2D5;--acc:#E8432B;--ok:#1d6b3a}
-body{font-family:Archivo,system-ui,sans-serif;background:var(--bg)}
-h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:0;line-height:.9}
-h1{font-size:clamp(44px,6vw,84px)}
-h3{font-family:Archivo,sans-serif;font-weight:800}
-.top{background:#0E0D0C;color:#F3EEE4;border-bottom:0}
-.top .brand{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:24px;display:flex;align-items:center;gap:10px}
-.top .brand::before{content:"";width:13px;height:13px;border-radius:50%;background:#E8432B;display:inline-block}
-.top .brand span{color:#A39B8F}
-.top a,.top .ghost{color:#F3EEE4;border-color:#F3EEE4}
-.top .small{font:500 12px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
-button{border-radius:0;font-weight:700;letter-spacing:.04em}
-.mtabs{display:flex;flex-wrap:wrap;gap:4px 22px;margin:22px 0 28px;border-bottom:2px solid #0E0D0C}
-.mtabs button{background:none;color:#7A7168;border:0;border-bottom:4px solid transparent;padding:10px 0;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;min-height:0}
-.mtabs button[aria-pressed=true]{color:#0E0D0C;border-bottom-color:#E8432B}
-.kpis b,.kpis strong{font-family:Anton,Impact,sans-serif;font-weight:400}
-input,select,textarea{border-radius:0;border-color:#CFC6B8;background:#FBF8F1}
+/* Manager dashboard: v3 look (layout and logic unchanged) */
+:root{color-scheme:light;--bg:#f4f1ec;--ink:#0d0d0c;--mute:#6b655d;--rule:#d8d0c2;--soft:#e9e4da;--acc:#e8451e;--ok:#1d6b3a}
+body{font-family:'Libre Franklin',system-ui,sans-serif;background:var(--bg)}
+h1,h2{font-family:'League Gothic',Impact,sans-serif;font-weight:400;letter-spacing:.005em;line-height:.9}
+h1{font-size:clamp(52px,7vw,96px)}
+h2{font-size:clamp(36px,4vw,52px)}
+h3{font-family:'Libre Franklin',sans-serif;font-weight:700}
+.top{background:#0d0d0c;color:#f4f1ec;border-bottom:0}
+.top .brand{font-family:'League Gothic',Impact,sans-serif;font-weight:400;font-size:28px;display:flex;align-items:center;gap:10px}
+.top .brand::before{content:"";width:12px;height:12px;border-radius:50%;background:#e8451e;display:inline-block}
+.top .brand span{color:#a39b8f}
+.top a,.top .ghost{color:#f4f1ec;border-color:#f4f1ec}
+.top .small{font-size:14px}
+button{border-radius:0;font-weight:700}
+.mtabs{display:flex;flex-wrap:wrap;gap:4px 26px;margin:22px 0 28px;border-bottom:2px solid #0d0d0c}
+.mtabs button{background:none;color:#7a7168;border:0;border-bottom:4px solid transparent;padding:10px 0;font:400 26px 'League Gothic',Impact,sans-serif;min-height:0}
+.mtabs button[aria-pressed=true]{color:#0d0d0c;border-bottom-color:#e8451e}
+.kpis b,.kpis strong{font-family:'League Gothic',Impact,sans-serif;font-weight:400}
+input,select,textarea{border-radius:0;border-color:#cfc6b8;background:#fbf9f5}
 .login{max-width:520px;margin:12vh auto;padding:0 20px}
 .pill{border-radius:0!important}
+.price,.lbl b,.facts b,.how b{font-family:'League Gothic',Impact,sans-serif;font-weight:400;letter-spacing:.005em}
+.lbl b{font-size:26px;line-height:1}

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Display screen · South African Collective</title>
+<meta name="description" content="The TV screen for the room: each work in turn, with a code to scan.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d0d0c">
+<meta property="og:title" content="Display screen · South African Collective">
+<meta property="og:description" content="The TV screen for the room: each work in turn, with a code to scan.">
+<meta property="og:image" content="img/alp_p3_2.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Bodoni+Moda:ital,opsz,wght@1,6..96,400;1,6..96,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+/* The TV in the room. The screen is painted in the colour of the work showing, and the code is big enough to scan from across the room. */
+html,body{height:100%;overflow:hidden;cursor:none}
+.tv{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,30vw,560px);height:100vh;background:var(--room,#2a2725);color:#fff;transition:background 1.2s}
+.art{display:flex;align-items:center;justify-content:center;padding:6vh 4vw;background:radial-gradient(ellipse 60% 60% at 50% 45%,#ffffff22,#fff0 70%);min-height:0}
+.art img{max-height:100%;max-width:100%;object-fit:contain;box-shadow:0 40px 80px -30px #000e;transition:opacity .6s}
+.lab{display:flex;flex-direction:column;justify-content:space-between;gap:3vh;padding:5vh 3vw;min-height:0}
+.lab .who{font-size:clamp(18px,1.5vw,28px);font-weight:600}
+.lab h1{font-family:var(--it);font-style:italic;font-weight:400;font-size:clamp(40px,3.8vw,74px);line-height:1;margin-top:.15em}
+.lab .m{opacity:.82;font-size:clamp(14px,1.1vw,20px);margin-top:1em;line-height:1.5}
+.lab .price{font-size:clamp(56px,5vw,96px);margin-top:.4em}
+.code{background:#fff;color:var(--ink);padding:clamp(14px,1.4vw,24px);display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.qr{width:min(100%,30vh)}.qr img,.qr canvas{width:100%!important;height:auto!important}
+.code p{font-family:var(--head);font-size:clamp(28px,2.4vw,44px);line-height:1}
+.code p span{display:block;font-family:var(--sans);font-size:clamp(14px,1vw,18px);line-height:1.35;margin-top:6px}
+.foot{display:flex;justify-content:space-between;align-items:center;font-size:clamp(13px,1vw,17px);font-weight:600}
+.foot .mark{display:flex;gap:10px;align-items:center;font-family:var(--head);font-weight:400;font-size:clamp(20px,1.5vw,28px)}.foot .mark::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--red)}
+.bar{height:4px;background:#ffffff30;margin-top:10px}.bar i{display:block;height:100%;width:0;background:var(--red)}
+.bar i.run{width:100%;transition:width 9s linear}
+.wait{display:grid;place-items:center;height:100vh;background:var(--ink);color:#fff;font-size:24px}
+</style>
+</head>
+<body>
+<main id="main">
+<div class="wait" id="wait">Loading the works…</div>
+<div class="tv" id="tv" hidden>
+  <div class="art"><img id="pic" alt=""></div>
+  <div class="lab">
+    <div><p class="who" id="who"></p><h1 id="ttl"></h1><p class="m" id="meta"></p><p class="price big" id="price"></p></div>
+    <div class="code"><div class="qr" id="qr"></div><p>Point your phone camera here<span id="hint">to buy it, hold it for 48 hours, or ask Allana.</span></p></div>
+    <div><p class="foot"><span class="mark">South African Collective</span><span id="count"></span></p><div class="bar"><i id="bar"></i></div></div>
+  </div>
+</div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(async()=>{
+const {works,usd,inch,loadImg,roomColour,makeQR,root}=AIB;
+let W=[],i=0;
+const load=async()=>{try{W=(await works(true)).filter(w=>w.status!=='sold')}catch(e){}};
+await load();
+if(!W.length){wait.textContent='The works couldn’t load. Check the internet connection; this screen will try again.';setTimeout(()=>location.reload(),30000);return}
+wait.hidden=true;tv.hidden=false;
+const show=async()=>{
+  const w=W[i%W.length];i++;
+  const img=await loadImg(w.img);
+  pic.style.opacity=0;await new Promise(r=>setTimeout(r,300));
+  pic.src=w.img;pic.alt=w.title;pic.style.opacity=1;
+  if(img)tv.style.setProperty('--room',roomColour(img,.38));
+  who.textContent=w.artist_name;ttl.textContent=w.title;
+  meta.innerHTML=[w.medium,inch(w)].filter(Boolean).join('<br>');
+  const held=w.status!=='available';
+  price.innerHTML=held?'<span class="ring" style="width:.4em;height:.4em;border-width:.08em"></span>On hold':w.price?usd(w.price):'Ask the price';
+  hint.textContent=held?'to ask Allana to put you next in line.':w.price?'to buy it, hold it for 48 hours, or ask Allana.':'to ask Allana the price.';
+  makeQR(qr,root()+'work.html?id='+encodeURIComponent(w.id),400);
+  count.textContent=`${(i-1)%W.length+1} of ${W.length}`;
+  bar.classList.remove('run');void bar.offsetWidth;bar.classList.add('run');
+};
+show();setInterval(show,9000);setInterval(load,60000);
+})();
+</script>
+</body>
+</html>

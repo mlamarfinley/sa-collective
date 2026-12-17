@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A work · South African Collective</title>
+<meta name="description" content="A work from the South African Collective, Los Angeles 2027. Buy it, hold it for 48 hours, or ask about it.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d0d0c">
+<meta property="og:title" content="A work · South African Collective">
+<meta property="og:description" content="A work from the South African Collective, Los Angeles 2027. Buy it, hold it for 48 hours, or ask about it.">
+<meta property="og:image" content="img/alp_p3_2.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Bodoni+Moda:ital,opsz,wght@1,6..96,400;1,6..96,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+/* Signature: the room is painted for each work. The page takes its colour from the painting itself. */
+:root{--room:#26221f}
+.wk{background:var(--room);color:#fff;min-height:100svh;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(30px,5vw,80px);padding:110px var(--gut) clamp(40px,5vw,70px);align-items:center;transition:background .8s}
+.wk .pic{display:flex;justify-content:center;align-items:center;height:calc(100svh - 180px);min-height:420px;background:radial-gradient(ellipse 60% 55% at 50% 45%,#ffffff24,#fff0 70%)}
+.wk .pic img{max-height:100%;max-width:100%;object-fit:contain;box-shadow:0 40px 70px -30px #000d}
+.side .who a{font-weight:700;font-size:17px}
+.side .who span{opacity:.75;font-size:15px}
+.side h1{font-family:var(--it);font-style:italic;font-weight:400;font-size:clamp(42px,4.2vw,68px);margin:12px 0 18px;letter-spacing:-.01em;line-height:1.02}
+.side .m{opacity:.85;font-size:15.5px;line-height:1.6}
+.side .price{font-size:clamp(76px,7vw,112px);margin:26px 0 20px}
+.side .acts{display:grid;gap:12px}
+.side .acts .act{justify-content:space-between;width:100%}
+.side .small{font-size:14px;opacity:.82;margin-top:14px;line-height:1.55}
+.side .links{margin-top:18px;display:flex;gap:22px;flex-wrap:wrap;font-size:15px}
+.flag{font-size:17px;margin:4px 0 18px;line-height:1.5}
+#flow form{margin-top:26px;border-top:1px solid #ffffff40;padding-top:20px}
+#flow h3{font-family:var(--head);font-weight:400;font-size:40px;line-height:1}
+#flow textarea{resize:vertical}
+#flow .act{margin-top:22px}
+
+.scale{background:#f1ede6;padding:clamp(80px,9vw,130px) var(--gut);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(30px,5vw,80px);align-items:end}
+.scale h2{font-size:clamp(72px,7.4vw,120px)}
+.scale p{margin-top:18px;font-size:18px;max-width:32ch}
+.stage{position:relative;height:clamp(260px,30vw,420px);border-bottom:3px solid var(--ink);display:flex;align-items:flex-end;gap:6%;padding-left:64px}
+.stage .art{height:calc(var(--h) * var(--k));position:relative}
+.stage .art img{height:100%;width:auto;max-width:none;box-shadow:0 20px 30px -20px #0009}
+.stage .art b{position:absolute;right:calc(100% + 10px);bottom:0;height:100%;border-right:2px solid var(--red);padding-right:8px;font-size:13px;display:flex;align-items:center;white-space:nowrap}
+.stage svg{height:calc(175 * var(--k));width:auto;flex:none}
+
+.get{background:var(--ink);color:#fff;padding:clamp(80px,9vw,130px) var(--gut);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(30px,5vw,80px)}
+.get h2{font-size:clamp(72px,7.4vw,120px)}
+.get dl{display:grid;grid-template-columns:1fr auto;column-gap:20px}
+.get dt,.get dd{padding:20px 0;border-bottom:1px solid #ffffff2a}
+.get dt b{font-family:var(--head);font-weight:400;font-size:34px;line-height:1;display:block;margin-bottom:6px}
+.get dt span{opacity:.72}
+.get dd{text-align:right;font-family:var(--head);font-size:40px;line-height:1;color:var(--red)}
+
+.more{background:var(--teal);color:#fff;padding:clamp(80px,9vw,130px) var(--gut)}
+.more.mnc{background:var(--news);color:var(--ink)}
+.more .hdr{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.more h2{font-size:clamp(64px,6.6vw,108px)}
+.more .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:50px;align-items:end}
+.more img{box-shadow:0 26px 40px -24px #000c}
+.more .tomb{margin-top:12px}
+
+/* checkout, in the same coloured room */
+.co{background:var(--room);color:#fff;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(30px,6vw,110px);padding:110px var(--gut) clamp(70px,8vw,120px);min-height:100svh}
+.co .pic{position:sticky;top:100px;align-self:start;background:radial-gradient(ellipse 60% 55% at 50% 45%,#ffffff22,#fff0 70%);padding:30px}
+.co .pic img{max-height:62vh;margin:0 auto;box-shadow:0 40px 70px -30px #000d}
+.co .pic .tomb{margin-top:24px;text-align:center}
+.co .back{font-size:15px;opacity:.85}
+.co h1{font-size:clamp(68px,7vw,116px);margin:16px 0 18px}
+.co h1 i{font-size:.82em;letter-spacing:-.01em}
+.co .intro{font-size:18px;max-width:44ch;margin-bottom:34px;opacity:.92}
+.co fieldset{border:0;margin-bottom:40px}
+.co legend{font-family:var(--head);font-size:36px;line-height:1;margin-bottom:14px}
+.opt{display:grid;grid-template-columns:24px 1fr auto;gap:14px;align-items:start;padding:16px 0;border-top:1px solid #ffffff30;cursor:pointer}
+.opt:last-child{border-bottom:1px solid #ffffff30}
+.opt input{accent-color:var(--red);width:18px;height:18px;margin-top:4px}
+.opt b{font-weight:700;display:block;font-size:17px}
+.opt span span{opacity:.75;font-size:14.5px}
+.opt>span:last-child{font-family:var(--head);font-size:30px;line-height:1}
+.co .fld input{color:#fff;border-bottom-color:#ffffff80}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.sum div{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid #ffffff30}
+.sum .tot{font-family:var(--head);font-size:clamp(48px,4vw,64px);line-height:1;border:0;padding-top:20px}
+.pay{width:100%;margin-top:20px;justify-content:space-between;min-height:64px;font-size:18px}
+.fine{font-size:14px;opacity:.8;margin-top:14px;line-height:1.55}
+.lost{background:var(--ink);color:#fff;min-height:80svh;padding:140px var(--gut) 80px}
+.lost h1{font-size:clamp(80px,10vw,160px)}
+.lost p{margin:20px 0 30px;font-size:18px}
+@media (max-width:860px){
+  .wk,.co{grid-template-columns:1fr;padding-top:84px}
+  .wk .pic{height:auto;min-height:0;padding:20px 0}
+  .co .pic{position:static;padding:10px}.co .pic img{max-height:36vh}
+  .two{grid-template-columns:1fr}
+  .scale,.get{grid-template-columns:1fr}
+  .more .row{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<header class="hd"><a class="mark" href="index.html">South African Collective</a><nav aria-label="Main"><a href="works.html" aria-current="page">Works</a><a href="alpheus.html">Artists</a><a href="film.html">Film</a><a href="commission.html">Commission</a><a href="visit.html">Visit</a></nav><button class="menu" aria-haspopup="dialog">Menu</button></header>
+<main id="main">
+<div id="w"><section class="lost"><p class="loading">Bringing out the work…</p></section></div>
+</main>
+<footer class="ft"><p class="line">Collect the work. Know the artist.</p>
+<div class="cols"><div><p>Curated by Allana Foster-Finley of Cur8Africa, with the Art in Black Foundation.</p><p>American Black Film Festival, Los Angeles, 20–23 May 2027.</p></div>
+<div><p><a href="https://wa.me/27788701417" target="_blank" rel="noopener">WhatsApp Allana</a></p><p><a href="mailto:Allana@cur8africa.art">Allana@cur8africa.art</a></p></div>
+<div><p><a href="display.html">Display screen</a></p><p><a href="manage.html">Manager</a></p></div></div></footer>
+<script src="assets/app.js"></script>
+<script>
+(async()=>{
+const {api,works,esc,usd,inch,heightCm,loadImg,roomColour,here,PAGE}=AIB;
+const box=document.getElementById('w');
+const id=new URLSearchParams(location.search).get('id');
+const PERSON='<svg viewBox="0 0 70 280" role="img" aria-label="A person 175 cm tall"><circle cx="35" cy="20" r="17" fill="#0d0d0c"/><path d="M14 46h42a8 8 0 0 1 8 8v84a6 6 0 0 1-12 0V74h-3v200a6 6 0 0 1-12 0V160h-4v114a6 6 0 0 1-12 0V74h-3v64a6 6 0 0 1-12 0V54a8 8 0 0 1 8-8z" fill="#0d0d0c"/></svg>';
+const DELIVERY=95;
+let W=[];
+try{W=await works()}catch(e){box.innerHTML='<section class="lost"><h1 class="big">We couldn’t reach the gallery.</h1><p>Check your connection and refresh the page.</p></section>';return}
+let w=W.find(x=>x.id===id);
+if(!w){box.innerHTML='<section class="lost"><h1 class="big">That work isn’t on the wall.</h1><p>It may have been taken down, or the link is incomplete.</p><a class="act" href="works.html">See every work</a></section>';return}
+const img=await loadImg(w.img);
+if(img)document.documentElement.style.setProperty('--room',roomColour(img));
+const H=await heightCm(w);
+document.title=`${w.title}, ${w.artist_name} · South African Collective`;
+const page=PAGE[w.artist]||'works.html';const first=w.artist_name.split(' ')[0];
+
+function detail(){
+  const can=w.status==='available';const dep=w.price?Math.round(w.price*.2):0;
+  let flag='';
+  if(w.status==='sold')flag='<p class="flag"><span class="dot"></span>Sold. This one has found its home.</p>';
+  else if(w.status==='held')flag='<p class="flag"><span class="ring"></span>On hold for another collector. Ask Allana to put you next in line.</p>';
+  else if(w.status==='available_soon')flag='<p class="flag"><span class="ring"></span>Someone is paying for this right now. If they don’t finish, it comes back within 30 minutes.</p>';
+  const others=W.filter(x=>x.artist===w.artist&&x.id!==w.id&&x.status!=='sold').slice(0,4);
+  box.innerHTML=`
+  <section class="wk">
+    <div class="pic"><img src="${esc(w.img)}" alt="${esc(w.title)}, by ${esc(w.artist_name)}"></div>
+    <div class="side">
+      <p class="who"><a class="u" href="${page}">${esc(w.artist_name)}</a> <span>· Johannesburg</span></p>
+      <h1>${esc(w.title)}</h1>
+      <p class="m">${[w.year,w.medium].filter(Boolean).map(esc).join(' · ')}${w.size?'<br>'+esc(inch(w)):''}${w.artist==='alp'?'<br>Rolls into a tube to travel':''}</p>
+      <p class="price big">${w.status==='sold'?'Sold':w.price?esc(usd(w.price)):'Ask the price'}</p>
+      ${flag}
+      ${can&&w.price?`<div class="acts"><button class="act" data-go="sale"><span>Buy it</span><span>${usd(w.price)}</span></button><button class="act ghost" data-go="hold"><span>Hold it for 48 hours</span><span>${usd(dep)} down</span></button></div>
+      <p class="small">Apple Pay or card, through Square. A hold’s deposit comes off the price, or is refunded if you change your mind.</p>`:''}
+      ${can&&!w.price?`<div class="acts"><button class="act" data-ask>Ask Allana the price</button></div><p class="small">Mncedi prices each collage in conversation. Allana replies by email, usually within the hour during the show.</p>`:''}
+      <p class="links"><button class="u" data-ask>Ask a question</button><a class="u" href="commission.html?artist=${esc(w.artist)}">Commission one like it</a></p>
+      <div id="flow"></div>
+    </div>
+  </section>
+  ${H?`<section class="scale"><div><h2 class="big">How big is it?</h2><p>${H>=190?'Taller than most doorways.':H>=120?'About chest height on a grown-up.':'Right for above a sofa or a desk.'} Here it is beside someone 175 cm tall, drawn to the same scale.</p></div>
+    <div class="stage"><div class="art" style="--h:${H}"><b>${H} cm</b><img src="${esc(w.img)}" alt=""></div>${PERSON}</div></section>`:''}
+  <section class="get"><h2 class="big">Getting it home</h2><dl>
+    <dt><b>Collect at the show</b><span>Wrapped for you at the packing table. Take it on the last day.</span></dt><dd>Free</dd>
+    <dt><b>Delivered in Los Angeles</b><span>An insured art courier brings it to your door within three days.</span></dt><dd>$95</dd>
+    <dt><b>Shipped anywhere else</b><span>Pay for the work now, and we email an insured shipping quote before it leaves.</span></dt><dd>Quoted</dd></dl></section>
+  ${others.length?`<section class="more${w.artist==='mnc'?' mnc':''}"><div class="hdr"><h2 class="big">More by ${esc(first)}</h2><a class="act" href="${page}">See them all</a></div>
+    <div class="row">${others.map(o=>`<a href="work.html?id=${esc(o.id)}"><img src="${esc(o.img)}" alt="${esc(o.title)}" loading="lazy"><span class="tomb"><span class="t">${esc(o.title)}</span>${o.price?usd(o.price):'Ask the price'}</span></a>`).join('')}</div></section>`:''}`;
+  const st=box.querySelector('.stage');
+  if(st){const fit=()=>{const k=(st.clientHeight*.94)/Math.max(H,175);const ratio=img?img.naturalWidth/img.naturalHeight:1;const room=st.clientWidth-64-(70/280*175*k)-st.clientWidth*.12;const k2=Math.min(k,room/(H*ratio));st.style.setProperty('--k',k2+'px')};fit();addEventListener('resize',fit)}
+  box.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>checkout(b.dataset.go));
+  box.querySelectorAll('[data-ask]').forEach(b=>b.onclick=ask);
+}
+
+function ask(){
+  const fl=document.getElementById('flow');
+  fl.innerHTML=`<form id="af"><h3>Ask about ${esc(w.title)}</h3>
+    <label class="fld"><span>Your name</span><input id="aName" required autocomplete="name"></label>
+    <label class="fld"><span>Email, for Allana’s reply</span><input id="aEmail" type="email" required autocomplete="email"></label>
+    <label class="fld"><span>Your question</span><textarea id="aText" rows="3" required>${w.price?'':'What is the price, and can it be delivered?'}</textarea></label>
+    <button type="submit" class="act">Send to Allana</button><p class="bad" id="aErr" hidden></p></form>`;
+  const f=document.getElementById('af');f.scrollIntoView({behavior:'smooth',block:'center'});document.getElementById('aName').focus({preventScroll:true});
+  f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('[type=submit]');b.disabled=true;
+    try{await api({action:'ask',kind:'question',name:aName.value.trim(),email:aEmail.value.trim(),about:w.title+' ('+w.artist_name+')',body:aText.value.trim()});
+      fl.innerHTML='<p class="ok" style="margin-top:26px"><b>Sent.</b>Allana will reply by email, usually within the hour during the show.</p>'}
+    catch(err){aErr.textContent=err.message;aErr.hidden=false;b.disabled=false}};
+}
+
+function checkout(kind){
+  const dep=Math.round(w.price*.2);
+  box.innerHTML=`<section class="co">
+  <div class="pic"><img src="${esc(w.img)}" alt="${esc(w.title)}"><p class="tomb">${esc(w.artist_name)}<span class="t">${esc(w.title)}</span>${esc([w.medium,inch(w)].filter(Boolean).join(' · '))}</p></div>
+  <form id="co">
+    <button type="button" class="back u" id="back">Back to the work</button>
+    <h1 class="big">${kind==='hold'?'Hold':'Make'} <i>${esc(w.title)}</i> ${kind==='hold'?'for 48 hours.':'yours.'}</h1>
+    ${kind==='hold'?`<p class="intro">A 20% deposit of ${usd(dep)} keeps it off the wall for 48 hours. It comes off the price if you buy, and it’s refunded if you don’t.</p>`:'<p class="intro"></p>'}
+    ${kind==='sale'?`<fieldset><legend>How it gets home</legend>
+      <label class="opt"><input type="radio" name="how" value="pickup" checked><span><b>Collect at the show</b><span>Take it home on the last day, or pick it up before 23 May.</span></span><span>Free</span></label>
+      <label class="opt"><input type="radio" name="how" value="deliver"><span><b>Delivered in Los Angeles</b><span>An insured art courier, within three days after the show.</span></span><span>$95</span></label>
+      <label class="opt"><input type="radio" name="how" value="ship"><span><b>Shipped somewhere else</b><span>We email an insured quote before it ships.</span></span><span>Quoted</span></label>
+    </fieldset>`:''}
+    <fieldset><legend>You</legend>
+      <div class="two"><label class="fld"><span>Full name</span><input id="bName" required autocomplete="name"></label><label class="fld"><span>Mobile</span><input id="bPhone" type="tel" required autocomplete="tel"></label></div>
+      <label class="fld"><span>Email, for your receipt</span><input id="bEmail" type="email" required autocomplete="email"></label>
+      <label class="fld" id="addrBox" hidden><span id="addrLbl">Delivery address</span><input id="bAddr" autocomplete="street-address"></label>
+    </fieldset>
+    <div class="sum" id="sum"></div>
+    <button type="submit" class="act pay" id="payBtn"><span id="payTxt">Pay securely with Square</span><span id="payAmt"></span></button>
+    <p class="fine">You pay on Square’s page with Apple Pay, Google Pay or a card. We never see your card. The work is kept for you for 30 minutes while you pay, and the moment you do, Allana is told and a red dot goes on the wall.</p>
+    <p class="bad" id="coErr" hidden></p>
+  </form></section>`;
+  scrollTo(0,0);
+  const f=document.getElementById('co');
+  const how=()=>kind==='sale'?f.how.value:'pickup';
+  const upd=()=>{const h=how();addrBox.hidden=h==='pickup';bAddr.required=h!=='pickup';
+    addrLbl.textContent=h==='deliver'?'Delivery address in Los Angeles':'Shipping address';
+    const total=kind==='hold'?dep:w.price+(h==='deliver'?DELIVERY:0);
+    sum.innerHTML=(kind==='hold'?`<div><span>${esc(w.title)}</span><span>${usd(w.price)}</span></div><div><span>Deposit today, 20%</span><span>${usd(dep)}</span></div>`:`<div><span>${esc(w.title)}</span><span>${usd(w.price)}</span></div>${h==='deliver'?`<div><span>Delivery in Los Angeles</span><span>${usd(DELIVERY)}</span></div>`:''}${h==='ship'?'<div><span>Shipping</span><span>Quoted by email</span></div>':''}`)+`<div class="tot"><span>${kind==='hold'?'Today':'Total'}</span><span>${usd(total)}</span></div>`;
+    payTxt.textContent=kind==='hold'?'Pay the deposit with Square':'Pay securely with Square';payAmt.textContent=usd(total)};
+  f.addEventListener('change',upd);upd();
+  back.onclick=()=>{detail();scrollTo(0,0)};
+  bName.focus({preventScroll:true});
+  f.onsubmit=async e=>{e.preventDefault();payBtn.disabled=true;coErr.hidden=true;
+    try{const o=await api({action:'order',kind,work:w.id,how:how(),buyer:bName.value.trim(),email:bEmail.value.trim(),phone:bPhone.value.trim(),addr:bAddr.value.trim(),ret:here()});
+      if(o.url){location.href=o.url;return}
+      f.innerHTML=`<p class="ok" style="margin-top:20px"><b>It’s reserved for you.</b>Order #${esc(o.no)}. Allana has been told, and she will text you a secure payment link in the next few minutes. The work is kept for you for 30 minutes.</p>`;
+    }catch(err){coErr.textContent=err.message;coErr.hidden=false;payBtn.disabled=false;try{W=await works(true);w=W.find(x=>x.id===id)||w}catch(_){}}};
+}
+detail();
+})();
+</script>
+</body>
+</html>

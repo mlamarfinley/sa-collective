@@ -4,75 +4,92 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The wall · South African Collective</title>
-<meta name="description" content="All the works by Alpheus Ngoepe, Mncedi Madolo and Thamsanqa Mfuphi, hung at their true sizes.">
+<meta name="description" content="All the works in the South African Collective show, Los Angeles 2027. Buy one, hold it for 48 hours, or ask about it.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0E0D0C">
+<meta name="theme-color" content="#0d0d0c">
 <meta property="og:title" content="The wall · South African Collective">
-<meta property="og:image" content="img/alp_p3_1.jpg">
+<meta property="og:description" content="All the works in the South African Collective show, Los Angeles 2027. Buy one, hold it for 48 hours, or ask about it.">
+<meta property="og:image" content="img/alp_p3_2.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Bodoni+Moda:ital,opsz,wght@1,6..96,400;1,6..96,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
+<style>
+/* Signature: each artist hangs in a room painted in a colour taken from their own work, lit like a gallery wall. */
+.top{background:var(--ink);color:#fff;padding:clamp(120px,14vw,190px) var(--gut) clamp(40px,4vw,60px)}
+.top h1{font-size:clamp(110px,15vw,250px)}
+.top h1 span{color:var(--red)}
+.top .lede{font-size:clamp(18px,1.5vw,21px);max-width:46ch;margin-top:22px;color:#dcd7cf}
+.filt{display:flex;gap:clamp(20px,3vw,46px);flex-wrap:wrap;margin-top:clamp(40px,5vw,70px);border-top:1px solid #ffffff30;padding-top:16px}
+.filt button{font-family:var(--head);font-size:clamp(34px,3vw,46px);line-height:1;color:#ffffff6e;min-height:44px}
+.filt button:hover{color:#fff}
+.filt button[aria-pressed=true]{color:#fff;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:4px;text-underline-offset:10px}
+.filt sup{font-family:var(--sans);font-size:13px;margin-left:4px;vertical-align:14px}
+.room{padding:clamp(70px,8vw,120px) var(--gut);position:relative}
+.room.a{background:radial-gradient(ellipse 70% 50% at 50% 0%,#2f5a64 0%,var(--teal) 70%);color:#fff}
+.room.m{background:radial-gradient(ellipse 70% 50% at 50% 0%,#f6f3ec 0%,var(--news) 70%);color:var(--ink)}
+.room .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(40px,5vw,70px)}
+.room h2{font-size:clamp(72px,8.6vw,140px)}
+.room .head p{max-width:38ch;font-size:16.5px;opacity:.92}
+.hang{display:flex;flex-wrap:wrap;gap:clamp(30px,3.4vw,56px) clamp(22px,2.6vw,40px);align-items:flex-end}
+.hang a{flex:var(--a) 1 calc(var(--a) * 230px);display:block}
+.hang img{width:100%;aspect-ratio:var(--a);object-fit:cover;box-shadow:0 26px 40px -24px #000c;transition:transform .3s}
+.hang a:hover img{transform:translateY(-4px)}
+.hang .tomb{margin-top:14px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.hang .p{font-weight:700;white-space:nowrap}
+.hang a:hover .t{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.hang::after{content:"";flex:10 1 0}
+.room.t{background:var(--ox);color:#fff;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(30px,4vw,70px);align-items:center}
+.room.t img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.room.t .feel{font-size:clamp(26px,2.3vw,34px);margin:18px 0 22px;max-width:24ch}
+.room.t p.b{font-size:17px;max-width:42ch;opacity:.92;margin-bottom:26px}
+.none{font-size:18px;opacity:.8}
+@media (max-width:820px){.room.t{grid-template-columns:1fr}.hang a{flex-basis:calc(var(--a) * 150px);min-width:42%}.hang .tomb{flex-direction:column;gap:2px}.top h1{font-size:30vw}}
+</style>
 </head>
-<body data-page="works">
-<header class="hd">
-  <a class="logo" href="index.html"><span class="dot"></span><span class="an">SA Collective</span></a>
-  <a class="wa" href="https://wa.me/27788701417" target="_blank" rel="noopener">WhatsApp</a>
-  <nav aria-label="Main"><a href="works.html" aria-current=page>The wall</a><a href="alpheus.html">Alpheus</a><a href="mncedi.html">Mncedi</a><a href="thamsanqa.html">Thamsanqa</a><a href="commission.html">Commission</a><a href="visit.html">Visit</a></nav>
-  <span class="when">ABFF · LA · 20–23 May 2027</span>
-</header>
+<body>
+<header class="hd"><a class="mark" href="index.html">South African Collective</a><nav aria-label="Main"><a href="works.html" aria-current="page">Works</a><a href="alpheus.html">Artists</a><a href="film.html">Film</a><a href="commission.html">Commission</a><a href="visit.html">Visit</a></nav><button class="menu" aria-haspopup="dialog">Menu</button></header>
 <main id="main">
-<section class="wallhead grain">
-  <div style="display:flex;flex-direction:column;gap:14px"><span class="mono up muted" style="font-size:12px"><span data-count="all">22</span> works · 3 artists · hung at their true sizes</span><h1 class="an">The wall</h1></div>
-  <div class="filt" role="group" aria-label="Show one artist">
-    <button data-f="all" aria-pressed="true"><span class="an">Everyone</span><span class="mono" data-count="all">22</span></button>
-    <button data-f="alp" aria-pressed="false"><span class="an">Alpheus</span><span class="mono" data-count="alp">10</span></button>
-    <button data-f="mnc" aria-pressed="false"><span class="an">Mncedi</span><span class="mono" data-count="mnc">12</span></button>
-    <button data-f="tha" aria-pressed="false"><span class="an">Thamsanqa</span><span class="mono">commission</span></button>
+<section class="top">
+  <h1 class="big">The wall<span>.</span></h1>
+  <p class="lede"><span data-count="all">Twenty-two</span> works from three Johannesburg studios. Tap one to buy it, hold it for 48 hours, or ask about it. A red dot means it has found its home.</p>
+  <div class="filt" role="group" aria-label="Show">
+    <button data-f="all" aria-pressed="true">Everyone<sup data-n="all"></sup></button><button data-f="alp" aria-pressed="false">Alpheus<sup data-n="alp"></sup></button><button data-f="mnc" aria-pressed="false">Mncedi<sup data-n="mnc"></sup></button><button data-f="tha" aria-pressed="false">Thamsanqa</button><button data-f="free" aria-pressed="false">Still available</button>
   </div>
 </section>
-<section class="roomA spot" data-room="alp" aria-label="Alpheus Ngoepe">
-  <div class="roomhead"><h2><span style="color:var(--lblue)">Room 01</span> &nbsp;Alpheus Ngoepe · Paint</h2><a class="mono up ul" style="font-size:12px" href="alpheus.html">Enter his room →</a></div>
-  <div class="wall" id="wallAlp" data-fill><p class="loading">Hanging the works…</p></div>
-  <div class="metre"><i aria-hidden="true"></i>1 metre on this wall</div>
-</section>
-<section class="roomM tornt grain" data-room="mnc" aria-label="Mncedi Madolo">
-  <div class="head"><div style="display:flex;flex-direction:column;gap:10px"><span class="eyebrow">Room 02 · Collage</span><h2 class="an">Mncedi Madolo</h2></div>
-    <p class="is"><em>Twelve collages pinned up like the city’s front pages. Every price is a conversation with the curator.</em></p></div>
-  <div class="pins" id="wallMnc" data-fill><p class="loading">Pinning the collages…</p></div>
-</section>
-<section class="roomT stitch" data-room="tha" aria-label="Thamsanqa Mfuphi">
-  <img src="img/tha_portraits.jpg" alt="Thamsanqa Mfuphi's portraits made from blankets">
-  <div class="txt"><span class="eyebrow" style="color:#F3C9B5">Room 03 · Cloth</span><h2 class="an">Thamsanqa Mfuphi</h2>
-    <p>His portraits are stitched to order from blankets, prison cloth and objects carried by others. Tell him who should be remembered.</p>
-    <div class="acts"><a class="btn chalk" href="commission.html?artist=tha">Commission Thamsanqa</a><a class="btn line" href="thamsanqa.html">Watch the film</a></div></div>
+<section class="room a" data-room="alp" aria-label="Alpheus Ngoepe"><div class="head"><h2 class="big">Alpheus Ngoepe</h2><p>Paint. Ten canvases from $1,380, and every one rolls into a tube for the flight home. <a class="u" href="alpheus.html">More about Alpheus</a></p></div><div class="hang" id="ha"><p class="loading">Hanging the paintings…</p></div></section>
+<section class="room m" data-room="mnc" aria-label="Mncedi Madolo"><div class="head"><h2 class="big">Mncedi Madolo</h2><p>Collage. Twelve works, each priced in conversation with the curator. <a class="u" href="mncedi.html">More about Mncedi</a></p></div><div class="hang" id="hm"><p class="loading">Pasting up the collages…</p></div></section>
+<section class="room t" data-room="tha" aria-label="Thamsanqa Mfuphi">
+  <img src="img/tha_portraits.jpg" alt="Two portraits in blanket and cloth by Thamsanqa Mfuphi">
+  <div><h2 class="big">Thamsanqa Mfuphi</h2><p class="feel">Portraits in blanket and prison cloth, made for you.</p>
+  <p class="b">Thamsanqa makes each portrait to order. Send a photograph of someone who should be remembered, and he answers with a sketch, the fabrics he would use, and a price.</p>
+  <a class="act" href="commission.html?artist=tha">Commission a portrait</a></div>
 </section>
 </main>
-<footer class="ft">
-  <div class="brand"><span style="display:flex;align-items:center;gap:12px"><span class="dot" style="width:15px;height:15px"></span><span class="an">SA Collective</span></span>
-    <p class="is"><em>A red dot on the wall means a work has found its home.</em></p></div>
-  <div class="col"><span>Rooms</span><a href="alpheus.html">Alpheus Ngoepe</a><a href="mncedi.html">Mncedi Madolo</a><a href="thamsanqa.html">Thamsanqa Mfuphi</a></div>
-  <div class="col"><span>Buy</span><a href="works.html">The wall</a><a href="commission.html">Commission</a><a href="visit.html">Questions</a></div>
-  <div class="col"><span>Talk to Allana</span><a href="https://wa.me/27788701417" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:Allana@cur8africa.art">Email</a></div>
-  <div class="base"><span>Curated by Allana Foster-Finley · Cur8Africa · with the Art in Black Foundation</span><span><a href="#display" data-display>Display screen</a><a href="manage.html">Manager</a></span></div>
-</footer>
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Artwork"></div>
-<div class="display" id="display" aria-label="Display screen">
-  <div class="art spot"><img id="dImg" alt="" class="hang"></div>
-  <div class="info">
-    <span class="who" id="dArtist"></span>
-    <h2 class="is" id="dTitle"></h2>
-    <p class="meta" id="dMeta"></p>
-    <span class="an" id="dPrice"></span>
-    <div class="tag"><div class="qr" id="dQr"></div><span><b>Scan to buy</b>hold it, or ask Allana</span></div>
-  </div>
-  <div class="foot"><span id="dSold"></span><span id="dNo"></span><span class="prog" id="dBar"></span></div>
-  <button class="exit" id="dExit">Exit display</button>
-</div>
-<div class="toast" id="toast" role="status"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/ScrollTrigger.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<footer class="ft"><p class="line">Collect the work. Know the artist.</p>
+<div class="cols"><div><p>Curated by Allana Foster-Finley of Cur8Africa, with the Art in Black Foundation.</p><p>American Black Film Festival, Los Angeles, 20–23 May 2027.</p></div>
+<div><p><a href="https://wa.me/27788701417" target="_blank" rel="noopener">WhatsApp Allana</a></p><p><a href="mailto:Allana@cur8africa.art">Allana@cur8africa.art</a></p></div>
+<div><p><a href="display.html">Display screen</a></p><p><a href="manage.html">Manager</a></p></div></div></footer>
 <script src="assets/app.js"></script>
+<script>
+(async()=>{
+  const {works,esc,usd,loadImg,mark}=AIB;let W;
+  try{W=await works()}catch(e){document.querySelectorAll('.hang').forEach(h=>h.innerHTML='<p class="none">The works couldn’t load. Check your connection and refresh the page.</p>');return}
+  const n={all:W.length,alp:W.filter(w=>w.artist==='alp').length,mnc:W.filter(w=>w.artist==='mnc').length};
+  document.querySelectorAll('[data-n]').forEach(s=>s.textContent=n[s.dataset.n]);
+  document.querySelector('[data-count="all"]').textContent=W.length;
+  const card=async w=>{const i=await loadImg(w.img);const a=i?i.naturalWidth/i.naturalHeight:1;
+    return `<a href="work.html?id=${esc(w.id)}" style="--a:${a.toFixed(3)}" data-free="${w.status==='available'}"><img src="${esc(w.img)}" alt="${esc(w.title)}, by ${esc(w.artist_name)}" loading="lazy"><span class="tomb"><span><span class="t">${esc(w.title)}</span>${esc([w.year,w.size].filter(Boolean).join(' · '))}</span><span class="p">${w.price||w.status!=='available'?mark(w):'Ask'}</span></span></a>`};
+  document.getElementById('ha').innerHTML=(await Promise.all(W.filter(w=>w.artist==='alp').map(card))).join('');
+  document.getElementById('hm').innerHTML=(await Promise.all(W.filter(w=>w.artist==='mnc').map(card))).join('');
+  const show=f=>{
+    document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));
+    document.querySelectorAll('[data-room]').forEach(r=>r.hidden=!(f==='all'||f==='free'||r.dataset.room===f));
+    document.querySelectorAll('.hang a').forEach(a=>a.hidden=f==='free'&&a.dataset.free!=='true');
+  };
+  document.querySelector('.filt').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b)show(b.dataset.f)});
+  const want=new URLSearchParams(location.search).get('show');if(want)show(want);
+})();
+</script>
 </body>
 </html>

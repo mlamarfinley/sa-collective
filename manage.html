@@ -6,7 +6,7 @@
 <title>Manager · South African Collective</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="assets/manage.css">
 </head>
@@ -111,8 +111,8 @@ function mArt(){
 }
 function mLabels(){
   return `<p class="muted noprint">Print this page (File → Print) and cut the labels out. Each code opens that work, ready to buy. Artist codes open their portfolio, for cards or NFC tags.</p><p class="noprint"><button onclick="print()">Print labels</button></p>
-  <div>${D.works.filter(w=>w.status!=='hidden').map(w=>`<div class="lbl"><b>${esc(w.title)}</b>${esc(w.artist_name)}<br>${[w.year,w.medium,w.size].filter(Boolean).map(esc).join(' · ')}<br><strong>${esc(usd(w.price))}</strong><div data-qr="${esc(SITE+'#w-'+w.id)}" style="margin-top:8px"></div><small>Scan to buy, hold or ask</small></div>`).join('')}
-  ${[['alp','Alpheus Ngoepe'],['mnc','Mncedi Madolo'],['tha','Thamsanqa Mfuphi']].map(([id,n])=>`<div class="lbl"><b>${n}</b>Contemporary artist · portfolio<div data-qr="${esc(SITE+'#a-'+id)}" style="margin-top:8px"></div><small>${esc(SITE+'#a-'+id)}</small></div>`).join('')}</div>`;
+  <div>${D.works.filter(w=>w.status!=='hidden').map(w=>`<div class="lbl"><b>${esc(w.title)}</b>${esc(w.artist_name)}<br>${[w.year,w.medium,w.size].filter(Boolean).map(esc).join(' · ')}<br><strong>${esc(usd(w.price))}</strong><div data-qr="${esc(SITE+'work.html?id='+w.id)}" style="margin-top:8px"></div><small>Scan to buy, hold or ask</small></div>`).join('')}
+  ${[['alp','Alpheus Ngoepe'],['mnc','Mncedi Madolo'],['tha','Thamsanqa Mfuphi']].map(([id,n])=>`<div class="lbl"><b>${n}</b>Contemporary artist · portfolio<div data-qr="${esc(SITE+({alp:'alpheus',mnc:'mncedi',tha:'thamsanqa'}[id])+'.html')}" style="margin-top:8px"></div><small>${esc(SITE+({alp:'alpheus',mnc:'mncedi',tha:'thamsanqa'}[id])+'.html')}</small></div>`).join('')}</div>`;
 }
 function mInbox(){
   if(!D.messages.length)return '<p class="muted">No messages yet.</p>';

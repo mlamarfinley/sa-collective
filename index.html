@@ -4,86 +4,158 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>South African Collective · ABFF Los Angeles 2027</title>
-<meta name="description" content="Contemporary art from Johannesburg at ABFF Los Angeles, May 20–23, 2027. Buy, hold or commission work by Alpheus Ngoepe, Mncedi Madolo and Thamsanqa Mfuphi.">
+<meta name="description" content="Paint, collage and cloth from three Johannesburg artists at the American Black Film Festival, Los Angeles, 20–23 May 2027. Every work is for sale.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0E0D0C">
+<meta name="theme-color" content="#0d0d0c">
 <meta property="og:title" content="South African Collective · ABFF Los Angeles 2027">
-<meta property="og:image" content="img/alp_p3_1.jpg">
+<meta property="og:description" content="Paint, collage and cloth from three Johannesburg artists at the American Black Film Festival, Los Angeles, 20–23 May 2027. Every work is for sale.">
+<meta property="og:image" content="img/alp_p3_2.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Bodoni+Moda:ital,opsz,wght@1,6..96,400;1,6..96,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
+<style>
+/* Signature: every work in the show, edge to edge, as the first screen. */
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;background:var(--ink);color:#fff}
+.mosaic{position:absolute;inset:-2px}
+.jr{display:flex}.jr a{display:block;height:100%;flex:none}.jr img{width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0d0d0cf2 0%,#0d0d0cb8 40%,#0d0d0c22 72%),linear-gradient(0deg,#0d0d0cc8,#0d0d0c00 42%);pointer-events:none}
+.hero .say{position:absolute;z-index:2;left:var(--gut);right:var(--gut);bottom:clamp(30px,6vh,70px);pointer-events:none}
+.hero h1{font-size:clamp(84px,11.4vw,196px);max-width:10.5ch}
+.hero h1 span{color:var(--red)}
+.hero p{margin-top:24px;font-size:clamp(17px,1.45vw,21px);max-width:40ch;line-height:1.5}
+
+.why{background:var(--red);color:var(--ink);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);overflow:hidden}
+.why .t{padding:clamp(70px,9vw,140px) var(--gut)}
+.why h2{font-size:clamp(68px,8.8vw,148px)}
+.why .feel{font-size:clamp(23px,2.1vw,31px);margin-top:28px;max-width:30ch}
+.why .body{margin-top:26px;font-size:18px;max-width:42ch}
+.why .act{margin-top:34px}
+.why figure{position:relative;min-height:520px}
+.why figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.why figcaption{position:absolute;left:18px;bottom:16px;color:#fff;font-size:14px;text-shadow:0 1px 10px #000a}
+
+.who{font-size:15.5px;line-height:1.55;opacity:.92}
+.alp{background:var(--teal);color:#fff;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);min-height:92vh}
+.alp .pic{position:relative;overflow:hidden;min-height:420px}
+.alp .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.25);transform-origin:40% 40%;transition:transform 1.2s}
+.alp .pic:hover img{transform:scale(1.32)}
+.alp .t{padding:clamp(60px,8vw,120px) var(--gut);display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.alp h2{font-size:clamp(84px,10vw,168px)}
+.alp .feel{font-size:clamp(26px,2.5vw,38px);max-width:22ch;color:#d9ece9}
+.alp .row{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+
+.mnc{background:var(--news);color:var(--ink);padding:clamp(70px,9vw,130px) var(--gut) 0;overflow:hidden}
+.mnc h2{font-size:clamp(110px,18vw,300px);line-height:.8;position:relative;z-index:2;mix-blend-mode:multiply}
+.mnc .strip{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:clamp(10px,1.6vw,24px);margin-top:calc(clamp(110px,18vw,300px) * -.3);align-items:end}
+.mnc .strip img{width:100%;box-shadow:0 30px 50px -30px #0009}
+.mnc .strip a:nth-child(1){transform:rotate(-2.2deg) translateY(30px)}
+.mnc .strip a:nth-child(3){transform:rotate(1.8deg) translateY(50px)}
+.mnc .under{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding:clamp(80px,9vw,130px) 0 clamp(60px,7vw,100px);align-items:end}
+.mnc .feel{font-size:clamp(28px,2.7vw,42px);max-width:22ch}
+.mnc .under .who{max-width:42ch}
+
+.tha{position:relative;min-height:100svh;color:#fff;display:flex;align-items:flex-end;overflow:hidden;background:var(--ox)}
+.tha>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tha::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#3a2326f8 0%,#3a2326a6 40%,#3a232600 76%)}
+.tha .t{position:relative;z-index:2;padding:0 var(--gut) clamp(50px,7vw,100px);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;align-items:end;width:100%}
+.tha h2{font-size:clamp(84px,10vw,168px)}
+.tha .feel{font-size:clamp(28px,2.8vw,44px);margin-top:16px}
+.tha .row{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}
+
+.how{background:var(--ink);color:#fff;padding:clamp(80px,10vw,150px) var(--gut)}
+.how h2{font-size:clamp(72px,8.6vw,144px);max-width:11ch}
+.how .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,48px);margin-top:clamp(50px,6vw,90px)}
+.how .three div{border-top:2px solid var(--red);padding-top:18px}
+.how h3{font-family:var(--head);font-weight:400;font-size:clamp(44px,3.6vw,56px);line-height:.95}
+.how .three p{margin-top:12px;font-size:17px;color:#d3cec6;max-width:32ch}
+.how .three a{color:#fff}
+@media (max-width:820px){
+  .hero::after{background:linear-gradient(0deg,#0d0d0cf2 0%,#0d0d0cb0 52%,#0d0d0c30)}
+  .hero h1{font-size:19vw}
+  .why,.alp,.tha .t{grid-template-columns:1fr}
+  .why figure{min-height:420px}
+  .mnc .under{grid-template-columns:1fr}
+  .mnc .strip{grid-template-columns:1fr 1.3fr;margin-top:-16px}
+  .mnc .strip a:nth-child(3){display:none}
+  .how .three{grid-template-columns:1fr}
+}
+</style>
 </head>
-<body data-page="home">
-<header class="hd">
-  <a class="logo" href="index.html"><span class="dot"></span><span class="an">SA Collective</span></a>
-  <a class="wa" href="https://wa.me/27788701417" target="_blank" rel="noopener">WhatsApp</a>
-  <nav aria-label="Main"><a href="works.html">The wall</a><a href="alpheus.html">Alpheus</a><a href="mncedi.html">Mncedi</a><a href="thamsanqa.html">Thamsanqa</a><a href="commission.html">Commission</a><a href="visit.html">Visit</a></nav>
-  <span class="when">ABFF · LA · 20–23 May 2027</span>
-</header>
+<body>
+<header class="hd"><a class="mark" href="index.html">South African Collective</a><nav aria-label="Main"><a href="works.html">Works</a><a href="alpheus.html">Artists</a><a href="film.html">Film</a><a href="commission.html">Commission</a><a href="visit.html">Visit</a></nav><button class="menu" aria-haspopup="dialog">Menu</button></header>
 <main id="main">
-<section class="hero grain">
-  <div class="top mono up" style="font-size:12px"><span>Johannesburg → Los Angeles</span><span>American Black Film Festival · 20–23 May 2027</span></div>
-  <h1><span class="an l1">South African</span><span class="l2"><span class="an fill" aria-hidden="true" style="background-image:url(img/alp_p3_2.jpg);transform:rotate(-2deg)">C</span><span class="an fill" aria-hidden="true" style="background-image:url(img/mnc_p7_0.jpg);transform:rotate(1.5deg)">O</span><span class="an fill" aria-hidden="true" style="background-image:url(img/alp_p2_2.jpg);transform:rotate(-1deg)">L</span><span class="an fill" aria-hidden="true" style="background-image:url(img/tha_portraits.jpg);transform:rotate(2deg)">L</span><span class="an fill" aria-hidden="true" style="background-image:url(img/mnc_p2_0.jpg);transform:rotate(-1.5deg)">E</span><span class="an fill" aria-hidden="true" style="background-image:url(img/alp_p3_3.jpg);transform:rotate(1deg)">C</span><span class="an fill" aria-hidden="true" style="background-image:url(img/mnc_p5_0.jpg);transform:rotate(-2.5deg)">T</span><span class="an fill" aria-hidden="true" style="background-image:url(img/alp_p3_2.jpg);transform:rotate(1.5deg)">I</span><span class="an fill" aria-hidden="true" style="background-image:url(img/tha_hat.jpg);transform:rotate(-1deg)">V</span><span class="an fill" aria-hidden="true" style="background-image:url(img/mnc_p10_0.jpg);transform:rotate(2deg)">E</span><span class="sr">Collective</span></span></h1>
-  <figure class="pin"><span class="tape"></span><a href="#w-alp03"><img src="img/alp_p2_3.jpg" alt="Richard Marx's dog died, by Alpheus Ngoepe"></a><figcaption>Pinned: $2,020</figcaption></figure>
-  <div class="under">
-    <p class="is"><em>Every letter of “collective” is cut from a work you can buy.</em> Three artists from August House, Johannesburg. Twenty-two works. One wall in Los Angeles.</p>
-    <div class="acts"><a class="btn red" href="works.html">Walk the wall</a><a class="btn line" href="#rooms">Meet the artists</a></div>
+<section class="hero">
+  <div class="mosaic" id="mosaic" aria-hidden="true"></div>
+  <div class="say"><h1 class="big">Johannesburg is coming to Los Angeles<span>.</span></h1>
+  <p>Three South African artists, twenty-two works, four days at the American Black Film Festival. Every piece is for sale, 20–23 May 2027.</p></div>
+</section>
+
+<section class="why">
+  <div class="t">
+    <h2 class="big">Straight from the studio to your wall.</h2>
+    <p class="feel">Paintings that read like diaries. Collage cut from the city’s newspapers. Portraits sewn from blankets.</p>
+    <p class="body">These works come from studios at August House in Johannesburg, with no one standing between you and the artist. The artists receive the majority of every sale, paid into their own accounts. In Miami last May, collectors took twenty-two of their works home.</p>
+    <a class="act ink" href="works.html">See every work</a>
+  </div>
+  <figure><img src="img/alp_p3_2.jpg" alt="A soldier’s dream, a red and orange painting by Alpheus Ngoepe"><figcaption>Alpheus Ngoepe, <i>A soldier’s dream</i></figcaption></figure>
+</section>
+
+<section class="alp" aria-label="Alpheus Ngoepe">
+  <a class="pic" href="alpheus.html" aria-label="Alpheus Ngoepe’s paintings"><img src="img/alp_p4_1.jpg" alt="Blue grammar by Alpheus Ngoepe, detail"></a>
+  <div class="t">
+    <div><p class="who">Paint · Born 1995, Lephalale</p><h2 class="big" style="margin-top:14px">Alpheus Ngoepe</h2></div>
+    <p class="feel">“Layered marks and strokes that read like journal entries without words.”</p>
+    <div class="row"><a class="act" href="alpheus.html">Ten paintings from $1,380</a><span class="who">Every canvas rolls into a tube for the flight home.</span></div>
   </div>
 </section>
-<section class="rooms" id="rooms" aria-label="Three rooms">
-  <a href="alpheus.html" style="color:var(--chalk)"><div class="ph" style="background-image:url(img/alp_p3_2.jpg);background-position:40% 30%"></div><div class="cap" style="background:var(--cobalt)"><span class="mono up" style="font-size:11px">Room 01</span><span class="an">Alpheus<br>Ngoepe</span><span class="row"><span>Paint · <span data-count="alp">10</span> works · from $1,380</span><b>→</b></span></div></a>
-  <a href="mncedi.html" style="color:var(--ink)"><div class="ph" style="background-image:url(img/mnc_p7_0.jpg);background-position:50% 25%"></div><div class="cap" style="background:var(--yellow)"><span class="mono up" style="font-size:11px">Room 02</span><span class="an">Mncedi<br>Madolo</span><span class="row"><span>Collage · <span data-count="mnc">12</span> works · ask the price</span><b>→</b></span></div></a>
-  <a href="thamsanqa.html" style="color:var(--chalk)"><div class="ph" style="background-image:url(img/tha_portraits.jpg);background-position:75% 40%"></div><div class="cap" style="background:var(--ox)"><span class="mono up" style="font-size:11px">Room 03</span><span class="an">Thamsanqa<br>Mfuphi</span><span class="row"><span>Cloth · made to commission</span><b>→</b></span></div></a>
+
+<section class="mnc" aria-label="Mncedi Madolo">
+  <p class="who">Collage · Born 1988, Johannesburg · Top seller in Miami: six works in three days</p>
+  <h2 class="big" style="margin-top:14px">Mncedi<br>Madolo</h2>
+  <div class="strip">
+    <a href="work.html?id=mnc03"><img src="img/mnc_p4_0.jpg" alt="No. 03, a collage by Mncedi Madolo"></a>
+    <a href="work.html?id=mnc06"><img src="img/mnc_p7_0.jpg" alt="No. 06, a collage by Mncedi Madolo"></a>
+    <a href="work.html?id=mnc05"><img src="img/mnc_p6_0.jpg" alt="No. 05, a collage by Mncedi Madolo"></a>
+  </div>
+  <div class="under"><p class="feel">“Darkness, not as absence but as a generative space of memory.”</p>
+    <div><p class="who">Twelve collages built from archive photographs and Johannesburg’s own newspapers. Ask the price of any one, and Allana answers within the hour during the show.</p><a class="act ink" style="margin-top:22px" href="mncedi.html">See the twelve</a></div></div>
 </section>
-<section class="stmt grain"><p class="is" data-rv>Paint <img src="img/alp_p3_3.jpg" alt=""> that reads like a diary without words. Paper <img class="sq" src="img/mnc_p5_0.jpg" alt=""> cut from the city’s own headlines. Cloth <img src="img/tha_portraits.jpg" alt=""> once carried by other lives. <span>Made in three studios at August House, Johannesburg, and hung together for four days in Los Angeles.</span></p></section>
-<section class="onwall spot">
-  <div class="sechead"><h2 class="an">On the wall</h2><div class="side"><span class="mono up muted" style="font-size:11px">Hung at their true sizes</span><a class="btn line" href="works.html" style="min-height:0;padding:14px 22px">All <span data-count="all">22</span> works</a></div></div>
-  <div class="wall" id="homeWall" data-fill><p class="loading">Hanging the works…</p></div>
-  <div class="metre"><i aria-hidden="true"></i>1 metre</div>
+
+<section class="tha" aria-label="Thamsanqa Mfuphi">
+  <img src="img/tha_procession.jpg" alt="Figures wrapped in blanket and cloth, from Thamsanqa Mfuphi’s series">
+  <div class="t">
+    <div><p class="who">Cloth · Born 1998, Estcourt</p><h2 class="big" style="margin-top:14px">Thamsanqa Mfuphi</h2>
+      <p class="feel">Inkunzi Isematholeni.<br>The bull is in the calf.</p></div>
+    <div><p class="who">Portraits sewn from recycled blankets, prison clothing and things once carried by other people. Each one is made to order.</p>
+      <div class="row"><a class="act" href="film.html">Watch the film</a><a class="act ghost" href="commission.html?artist=tha">Commission a portrait</a></div></div>
+  </div>
 </section>
-<section class="buy3 tornt grain">
-  <div class="steps"><span class="eyebrow">How buying works</span>
-    <dl><dt class="an">Scan it.</dt><dd>Every label at the show has a code. Point your phone camera at it.</dd>
-    <dt class="an">Hold it.</dt><dd>Not sure yet? 20% down keeps it yours for 48 hours.</dd>
-    <dt class="an" style="color:var(--red)">Take it home.</dt><dd>Carry it out, have it delivered in LA for $95, or shipped anywhere.</dd></dl></div>
-  <figure class="label"><span class="tape"></span><span class="tape"></span>
-    <div class="card"><span style="font-size:13px">Alpheus Ngoepe</span><span class="is" style="font-size:26px;font-style:italic;line-height:1.05">Blue grammar</span><span style="font-size:12px;color:#6B655D">Acrylic on canvas · 172 × 154 cm</span>
-      <div class="row"><span class="an" style="font-size:40px;line-height:1">$2,990</span><a class="qr" href="#w-alp07" data-qr="#w-alp07" data-size="92" aria-label="Open Blue grammar"></a></div></div>
-    <figcaption class="mono up" style="font-size:10px;margin-top:14px;text-align:center">A real wall label · try scanning it</figcaption></figure>
-</section>
-<section class="marquee grain">
-  <div class="board"><div class="bulbs on"><div class="letters"><span>NOW SHOWING</span><span>SOUTH AFRICAN</span><span>COLLECTIVE</span><span>&nbsp;</span><span>ABFF · LOS ANGELES</span><span>MAY 20 – 23 · 2027</span></div></div></div>
-  <div class="side"><h2 class="an">Come see it</h2>
-    <p>The collective shows inside the American Black Film Festival. The hotel is announced in spring 2027. Allana Foster-Finley, the curator, is there all four days and can sell you any piece face to face.</p>
-    <div style="display:flex;gap:14px;flex-wrap:wrap"><a class="btn chalk" href="https://wa.me/27788701417" target="_blank" rel="noopener">WhatsApp Allana</a><a class="btn line" href="commission.html">Commission a work</a></div></div>
+
+<section class="how">
+  <h2 class="big">Three ways to take one home.</h2>
+  <div class="three">
+    <div><h3>Buy it</h3><p>Pay with Apple Pay or a card, here or by scanning the label beside the work. Carry it out on the last day, or have it delivered.</p></div>
+    <div><h3>Hold it</h3><p>Not sure yet? Put down 20% and it waits for you for 48 hours. The deposit comes off the price, or it’s refunded.</p></div>
+    <div><h3>Have one made</h3><p>Ask an artist for a work about your family, your city or your walls. <a class="u" href="commission.html">Write to them</a>.</p></div>
+  </div>
 </section>
 </main>
-<footer class="ft">
-  <div class="brand"><span style="display:flex;align-items:center;gap:12px"><span class="dot" style="width:15px;height:15px"></span><span class="an">SA Collective</span></span>
-    <p class="is"><em>A red dot on the wall means a work has found its home.</em></p></div>
-  <div class="col"><span>Rooms</span><a href="alpheus.html">Alpheus Ngoepe</a><a href="mncedi.html">Mncedi Madolo</a><a href="thamsanqa.html">Thamsanqa Mfuphi</a></div>
-  <div class="col"><span>Buy</span><a href="works.html">The wall</a><a href="commission.html">Commission</a><a href="visit.html">Questions</a></div>
-  <div class="col"><span>Talk to Allana</span><a href="https://wa.me/27788701417" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:Allana@cur8africa.art">Email</a></div>
-  <div class="base"><span>Curated by Allana Foster-Finley · Cur8Africa · with the Art in Black Foundation</span><span><a href="#display" data-display>Display screen</a><a href="manage.html">Manager</a></span></div>
-</footer>
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Artwork"></div>
-<div class="display" id="display" aria-label="Display screen">
-  <div class="art spot"><img id="dImg" alt="" class="hang"></div>
-  <div class="info">
-    <span class="who" id="dArtist"></span>
-    <h2 class="is" id="dTitle"></h2>
-    <p class="meta" id="dMeta"></p>
-    <span class="an" id="dPrice"></span>
-    <div class="tag"><div class="qr" id="dQr"></div><span><b>Scan to buy</b>hold it, or ask Allana</span></div>
-  </div>
-  <div class="foot"><span id="dSold"></span><span id="dNo"></span><span class="prog" id="dBar"></span></div>
-  <button class="exit" id="dExit">Exit display</button>
-</div>
-<div class="toast" id="toast" role="status"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/ScrollTrigger.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<footer class="ft"><p class="line">Collect the work. Know the artist.</p>
+<div class="cols"><div><p>Curated by Allana Foster-Finley of Cur8Africa, with the Art in Black Foundation.</p><p>American Black Film Festival, Los Angeles, 20–23 May 2027.</p></div>
+<div><p><a href="https://wa.me/27788701417" target="_blank" rel="noopener">WhatsApp Allana</a></p><p><a href="mailto:Allana@cur8africa.art">Allana@cur8africa.art</a></p></div>
+<div><p><a href="display.html">Display screen</a></p><p><a href="manage.html">Manager</a></p></div></div></footer>
 <script src="assets/app.js"></script>
+<script>
+(async()=>{
+  const {works,justify}=AIB;let W=[];
+  try{W=await works()}catch(e){return}
+  document.querySelectorAll('[data-count="all"]').forEach(el=>el.textContent=W.length);
+  const order=[...W].sort((a,b)=>((a.id.charCodeAt(4)*7+a.id.charCodeAt(3)*3)%11)-((b.id.charCodeAt(4)*7+b.id.charCodeAt(3)*3)%11));
+  const el=document.getElementById('mosaic');
+  const draw=()=>justify(el,[...order,...order.slice(0,10)],Math.max(150,innerHeight/3.6));
+  draw();let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(draw,250)});
+})();
+</script>
 </body>
 </html>
